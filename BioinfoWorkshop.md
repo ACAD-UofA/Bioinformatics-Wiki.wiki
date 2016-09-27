@@ -126,6 +126,7 @@ parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -
 
 ## Master VM V2
 >ACAD_BioWorkshop15_Master_V2
+
 ```
 ssh -i ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/BioinfWorkshop.key ubuntu@146.118.99.45
 scp -r ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VM_Instantiation ubuntu@146.118.99.45:/home/ubuntu/
@@ -138,6 +139,7 @@ scp -r ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VM_Instantiation ubuntu@146.11
 
 #### ACAD_BW15_V2-001
 >115.146.87.75
+
 ```
 ssh -i ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/BioinfWorkshop.key ubuntu@115.146.87.75
 ssh trainee@115.146.87.75
@@ -156,7 +158,7 @@ ssh trainee@115.146.87.75
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ln -s /mnt/Mon /home/trainee/Desktop/
 ```
 #### Distributing material to VMs
-parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/1_MartinKircher/FTP/* /mnt/Mon/
+'parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/1_MartinKircher/FTP/* /mnt/Mon/'
 
 
 #### Change permission of /mnt/ (failed on VM 3 and 9 down... reboot)
