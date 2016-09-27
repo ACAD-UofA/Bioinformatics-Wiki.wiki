@@ -3,6 +3,7 @@
 
 ## Build Master VM
 *Access and security - Keypairs/import keypair*
+
 On nectar website, select *image and snapshot, Ubuntu 12.04...* ("ACAD_BioWorkshop15_Master" - 118.138.243.26)
 Login using keypair in *~/ownCloud/(shared)/BioinfoWorkshop/2015/0_NectarVM/BioinfWorkshop.key*
 or
