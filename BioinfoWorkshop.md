@@ -5,47 +5,65 @@
 *Access and security - Keypairs/import keypair*
 
 On nectar website, select *image and snapshot, Ubuntu 12.04...* ("ACAD_BioWorkshop15_Master" - 118.138.243.26)
+
 Login using keypair in *~/ownCloud/(shared)/BioinfoWorkshop/2015/0_NectarVM/BioinfWorkshop.key*
+
 or
+
 *acad:/localscratch/shared_nectar/BioinfWorkshop.key*
 
 ssh ubuntu@IPADDRESS
+
 `ssh -i ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/BioinfWorkshop.key ubuntu@118.138.243.26`
 
 Set ubuntu password
+
 `echo -e "ubuntu:ACADrocks" | sudo chpasswd`
+
 or
+
 `sudo passwd`
 
 ### Install pip, git, a perl script for the master script and pssh (parallel ssh scp slurp)
-`sudo` apt-get update`
-`sudo` apt-get install build-essential`
-`sudo` apt-get install python-dev`
-`sudo` apt-get install -y python-pip git libxml-twig-perl pssh`
-`sudo` pip install python-glanceclient`
-`sudo` pip install python-novaclient`
-`sudo` pip install python-swiftclient`
-`sudo` apt-get install screen`
-
+```
+sudo apt-get update
+sudo apt-get install build-essential
+sudo apt-get install python-dev
+sudo apt-get install -y python-pip git libxml-twig-perl pssh
+sudo pip install python-glanceclient
+sudo pip install python-novaclient
+sudo pip install python-swiftclient
+sudo apt-get install screen
+```
 ### Get openrc file (automatic variable setup)
 From the nectar website: *Access and Security/API Access/Download Open Stack RC file* (from BIG-SA project if necessary = BIG-SA-openrc.sh)
+
 Download all instantiation files + openrc credentials
+
 `scp -r ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VM_Instantiation ubuntu@118.138.243.26:/home/ubuntu/`
 
 In MasterVM
+
 `source /home/ubuntu/VM_Instantiation/BIG-SA-openrc.sh`
+
 Password Ju (reset password under NectarCloud website, Name/Setting - next to sign out)
 >ZjIzODI1ZGFhNjgzMzZi
+
 Check with
+
 `nova list`
 
 
 ## Master Launcher
-`cd VM_Instantiation`
-`chmod +x *`
+```
+cd VM_Instantiation
+chmod +x *
+```
 
 Master script to launch VMs in parallel
+
 Open master_launcher.sh and modify accordingly. e.g.:
+
 >NECTAR_IMAGE_NAME='ACAD_BioWorkshop15_Snap1'
 >VM_NAME_PREFIX='ACAD_BioWorkshop15-'
 >CELL='monash-01'
@@ -57,28 +75,38 @@ Open master_launcher.sh and modify accordingly. e.g.:
 >POST_INSTANTIATION_SCRIPT='post_instantiation_script.sh'
 
 run master script
+
 `./master_launcher.sh`
 
 copy .nxs files to distribute to local machines
+
 `scp ubuntu@118.138.243.26:/home/ubuntu/VM_Instantiation/ACAD*.nxs ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VMs/`
 
 
 # Parallel ssh (pssh)
 ### List home directory of all VMs on the terminal
-`parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user ubuntu --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /`
-`parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /`
+```
+parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user ubuntu --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /
+parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /
+```
 ### Install something on all VMs
 `parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user ubuntu --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no sudo apt-get install -y gitg`
 ### Copy a file on all VMs and check it is there
-`parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no ACAD.jpg /home/trainee/Desktop/`
-`parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /home/trainee/Desktop`
+```
+parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no ACAD.jpg /home/trainee/Desktop/
+parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /home/trainee/Desktop
+```
 
 
 # Re-instantiate all VMs
 On NectarCloud webpage: *terminate all instances*
+
 in *~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VMs*: remove all .nxs files
+
 in MasterVM */home/ubuntu/VM_Instantiation/*
+
 `rm ACAD-BioWorkshop15* post_instantiation_script.sh hostname2ip.txt`
+
 Modify and Re-run master_launcher.sh
 
 
