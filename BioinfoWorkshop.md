@@ -1,4 +1,4 @@
-# VM setup for BioinfWorkshop
+# VM setup for BioinfoWorkshop
 ###### From Bioinfo ACAD 2015
 
 ## Build Master VM
@@ -46,8 +46,7 @@ In MasterVM
 
 `source /home/ubuntu/VM_Instantiation/BIG-SA-openrc.sh`
 
-Password Ju (reset password under NectarCloud website, Name/Setting - next to sign out)
->ZjIzODI1ZGFhNjgzMzZi
+Password can be reset under NectarCloud website: *Name/Setting* -> next to sign out
 
 Check with
 
@@ -535,42 +534,6 @@ https://swift.rc.nectar.org.au:8888/v1/AUTH_33065ff5c34a4652aa2fefb292b3195a/ACA
 115.146.84.0/22 (that's 115.146.84.0 to 115.146.87.255) (melbourne-qh2 Cell)
 118.138.240.0/21 (that's 118.138.240.0 to 118.138.247.255) (monash Cell)
 130.102.154.0/23 (that's 130.102.154.0 to 130.102.155.255) (qld Cell)
-
-
-
-
-
-
-
-
-### Open Stack Password
-# Julien:
-YmJmNjA2Zjk2YzdlYTVh
-
-#Bastien:
-ZmExM2NhYWQ1YzIwZDhl
-
-#Jimmy:
-Y2EwOGI5OTEzM2EzY2Qx
-
-### ssh public keys
-# BioinfWorkshop
-ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQEA0y3I734g+8d+RdcpRqG0o49zA7SgiG+V//JfjX03uCuRJFPO+YT7wA0oYzyCl1bX4tBLbBGqGCi/krV/XCzQ/hLPz1Nz15P2oryF+skAPn7gNEMQ2/H2QVfAv7QWP/3MrrrYCKmJSZ6mWoJndiU4NeOmq9nlGNz4AW/SrTATnF/XG5vDNkLRRzPcayuaRV3+8qM/R/JXNjhDho94TIGNGT837D/ALxZhe2Hqj4d1oH21udUey8aM+HabeZVAN0VH1+GfdsALIpIYTdFy5SXWc5k18PwfCiBf4+APeaQPjf+1cFScQHak8MHt0rEdWbCr8aZZ7Ji+9ChLfEZZnxSPPQ== jsoubrier@acad.ersa.edu.au
-
-
-# Jimmy
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDbgzsoAF7h2iUQEaIFYec7uoHQ6M2gDMqYSRNSWCsYA8E4U+Ls9X4GnlayNV7cFWg9wmgG/xSSm+MdrSScOLGSO0TAm11b6CoK6QddJz2P64/iKZ3AEFYWerXWX0AZOWfx5XloOOJCRR3SVGuyuN8r93mCiGk7fxSLPwfaY2xuFgDZ8fZ0GtCVZwvrnN66Zmu1u5TxqE0HN+5YgnW2VUSE+Fto4bzxK2nZ0Z+dyo9WzbWlDWi9yCSBwEBCQA2N0fEUozipa3RkYXUoBOjJTrCqxLa+suD6lRsgEocdwqGNddrwER51WPxq1HM+m1MO/kDaxAvnGRm/FBSODlgWsY/z jbreen@JB-Work-MBP2013.local
-
-#Bastien MacBookPro
-#ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCcEFZJ5tluMKCUF4kGRRKkUEzUekV/gcEp253kg3/MkLhCrPaIRuZSajCtaGGSTTV4EgWG319chY/LdGgjVGNhQlls6/zMp70V25mWkQgESgVTW/DuSJPTR7OlTm5gYPJZ89pm64/XhCYuw7qi8AVr6kCr5jamXyy63H6ASfg3JF6gdTNDg5fkCRtdBjRdQxq04PZ+tOwBYWuSodWnHx1yumFaIZj3xFXdLtpf9PHBvfcAQ1ooRlBySdTCDUJlvAnfnmI+B4EMJkX6qYPai8R16TD64uQrRxvwCcUzqds8p+pt7RGoVFYrCXWS6qxr8HYRPgc9UrCvH0epCua8NQ1t bastien@Bastien-Llamass-MacBook-Pro.local
-
-# Julien ACADAir1
-#ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDw2oz5KmXq1WHi0lAX1vKlSZ2msGzTLHzDNb1Hm1xFPpHqIRZFPcE1lnRsxU7YKhKAV6Az4aa4FWn4EleoF3HkZsV/rKrihiei5KRgNc3XQN+KrYnzydEAnbFcNl4gUaYguP6pSv+TUi8oKrjI/4j7SAVfEHpthwo1VeXEL/p9+EucIphGAsAKgdL1c95AhYsXlgO2/K2HGhcAKunyRpPPkuQ45sjJSHTHdTJvxnqHLjSIAENyKr0KPhVue75MMRpUcVfUBmJwixZa0Pism6RMIjErlVJM0Cg1Ma3vLxtx6HRb+kuELFvxIQ739RM4JSOZhsv2XLfZfD4d59YNTKLx ACADAir1@staff-215-053.wireless.adelaide.edu.au
-
-## Kieren
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDsTZf0SzKG4KtIaoS9CKgsfbc80eW8lgs59sQaC7FFPK6gki53WJGvNgEXKRmoav4PLg8CyoQzHyx8cmBkiHsxx7qnZQsbQT9jz50P9gA65S8op1sAKuBG28qmzev47fCAxVhqwQI3r+ECouVwSDS6CjaJvBW57/uI9t/HxlFxlo5b5feZcW7FDG2372IuFhkAd1IBafrYLGDkp8b7kCn8okAmQXg7sUHPFZadXzli01E1YmwjgM4vbHF+9dB7sdzoS7RBF3S3MO9+o91xR1Uirf0KSmzc0+yJv3KZ6TU6BkufRnQ6O+YWG4JojfHSmELiGCZXn/kDH8nlnlLHk94V Kieren@staff-215-195.wireless.adelaide.edu.au
-
-
 
 
 
