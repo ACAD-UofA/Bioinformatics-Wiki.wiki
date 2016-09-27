@@ -1,5 +1,5 @@
 # NGS processing pipeline
-## SABRE for demultiplexing then paleomix for data processing
+###### SABRE for demultiplexing then paleomix for data processing
 ###### Julien Soubrier - 05.2016
 
 ### Step1 - Demultiplexing
