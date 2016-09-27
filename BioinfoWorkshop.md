@@ -113,57 +113,62 @@ Modify and Re-run master_launcher.sh
 # Other notes
 
 #### Martin's data
-`\#parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/1_MartinKircher/install_references.sh /opt/`
-`parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline bash /opt/install_references.sh`
+```
+#parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/1_MartinKircher/install_references.sh /opt/
+parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline bash /opt/install_references.sh
+```
 
 #### Paul's tutorial
-`\#parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/2_PaulStothard/tutorial_part_A_version20151104b /mnt/`
-`parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/2_PaulStothard/tutorial_part_B_version20151104 /home/trainee/Desktop/`
-
-
+```
+#parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/2_PaulStothard/tutorial_part_A_version20151104b /mnt/
+parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/2_PaulStothard/tutorial_part_B_version20151104 /home/trainee/Desktop/
+```
 
 ## Master VM V2
-ACAD_BioWorkshop15_Master_V2
+>ACAD_BioWorkshop15_Master_V2
+```
 ssh -i ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/BioinfWorkshop.key ubuntu@146.118.99.45
 scp -r ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VM_Instantiation ubuntu@146.118.99.45:/home/ubuntu/
-
+```
 #### copy .nxs files to distribute to local machines
-scp ubuntu@146.118.99.45:/home/ubuntu/VM_Instantiation/ACAD*.nxs ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VMs_V2/
+`scp ubuntu@146.118.99.45:/home/ubuntu/VM_Instantiation/ACAD*.nxs ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/VMs_V2/`
 
 #### copy tutorials and data on Master VM V2
-scp -r ~/ownCloud/BioinfoWorkshop/2015/1_MartinKircher ubuntu@146.118.99.45:/home/ubuntu/Tutorials_Data
+'scp -r ~/ownCloud/BioinfoWorkshop/2015/1_MartinKircher ubuntu@146.118.99.45:/home/ubuntu/Tutorials_Data'
 
 #### ACAD_BW15_V2-001
-115.146.87.75
+>115.146.87.75
+```
 ssh -i ~/ownCloud/BioinfoWorkshop/2015/0_NectarVM/BioinfWorkshop.key ubuntu@115.146.87.75
 ssh trainee@115.146.87.75
-
+```
 ##### Test first two VMs:
-parallel-ssh -t -1 --hosts <(cut -f2 Test2VMs_IP.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /home/trainee
+'parallel-ssh -t -1 --hosts <(cut -f2 Test2VMs_IP.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ls /home/trainee'
 
 
 ### Martin's tutorial
 #### Material form owncloud to Master VM V2
-scp -r ~/ownCloud/BioinfoWorkshop/2015/1_MartinKircher/FTP ubuntu@146.118.99.45:/home/ubuntu/Tutorials_Data/1_MartinKircher/
+'scp -r ~/ownCloud/BioinfoWorkshop/2015/1_MartinKircher/FTP ubuntu@146.118.99.45:/home/ubuntu/Tutorials_Data/1_MartinKircher/'
 
 #### make Monday folder as symlink from /mnt/
+```
 #parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline mkdir -p /mnt/Monday/
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline ln -s /mnt/Mon /home/trainee/Desktop/
-
-# Distributing material to VMs
+```
+#### Distributing material to VMs
 parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/1_MartinKircher/FTP/* /mnt/Mon/
 
 
-# Change permission of /mnt/ (failed on VM 3 and 9 down... reboot)
+#### Change permission of /mnt/ (failed on VM 3 and 9 down... reboot)
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user ubuntu --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline sudo chmod 777 /mnt
-# Martin's data (failed on VM 3 and 9 down... reboot)
+#### Martin's data (failed on VM 3 and 9 down... reboot)
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline wget http://krishna.gs.washington.edu/members/mkircher/materials/NGS_Adelaide_2015/files.tgz -P /mnt/Mon/data
 
-# Also on VM 3 and 9 after reboot
+#### Also on VM 3 and 9 after reboot
 parallel-ssh -t -1 --hosts <(cut -f2 VM3and9_IP.txt) --user ubuntu --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline sudo chmod 777 /mnt
 parallel-ssh -t -1 --hosts <(cut -f2 VM3and9_IP.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline wget http://krishna.gs.washington.edu/members/mkircher/materials/NGS_Adelaide_2015/files.tgz -P /mnt/Mon/data
 
-# Untar and move folders...
+#### Untar and move folders...
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no tar -xzf /mnt/Mon/data/files.tgz -C /mnt/Mon/data/
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no mv /mnt/Mon/data/NGS_workshop_2015/Reference_Genomes /mnt/Mon/data/NGS_workshop_2015/Reference_Genomes_PRE
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no mv /mnt/Mon/data/NGS_workshop_2015/* /mnt/Mon/data/
@@ -172,18 +177,20 @@ parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no mv /mnt/Mon/data/Reference_Genomes_PRE /mnt/Mon/data/LEGACY_Reference_Genomes
 
 
-# Download and run "install_references.sh"
+#### Download and run "install_references.sh"
 parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/1_MartinKircher/install_references.sh /home/trainee
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline bash /home/trainee/install_references.sh
-# install_references_V2
+#### install_references_V2
 scp -r ~/ownCloud/BioinfoWorkshop/2015/1_MartinKircher/install_references_V2.sh ubuntu@146.118.99.45:/home/ubuntu/Tutorials_Data/1_MartinKircher
 parallel-scp -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /home/ubuntu/Tutorials_Data/1_MartinKircher/install_references_V2.sh /home/trainee
 parallel-ssh -t -1 --hosts <(cut -f2 hostname2ip.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline bash /home/trainee/install_references_V2.sh
 
-# indexes for reference from cluster
-# from acad2 in /localscratch/Refs/BWA_BT2_index_martin
+#### indexes for reference from cluster
+from acad2 in /localscratch/Refs/BWA_BT2_index_martin
+
 scp indexes.tgz ubuntu@146.118.99.45:/mnt/
-# from Master VM V2 - only IPs 1 to 31 (option --par 70 should increase the default 32 parallel ssh...)
+
+from Master VM V2 - only IPs 1 to 31 (option --par 70 should increase the default 32 parallel ssh...)
 #parallel-scp -t -1 --hosts <(cut -f2 IP_1to31.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no /mnt/indexes.tgz /mnt/Mon/data/Reference_Genomes/GRCh37/
 #parallel-ssh -t -1 --hosts <(cut -f2 IP_1to31.txt) --user trainee --askpass -O UserKnownHostsFile=/dev/null -O StrictHostKeyChecking=no --inline rm /mnt/Mon/data/Reference_Genomes/GRCh37/indexes.tgz
 # only IPs 32 to 57
