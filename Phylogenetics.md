@@ -4,7 +4,7 @@
 
 > `y=${1/\.*/}`
 
-
+******
 # Substitution model and Partitioning
 ## ModelGenerator
 http://mcinerneylab.com/software/modelgenerator/
@@ -12,6 +12,9 @@ http://mcinerneylab.com/software/modelgenerator/
 `java -jar ./modelgenerator.jar $y.phy 6`
 
 > Where 6 is the number of Gamma categories
+
+******
+******
 
 # RAxML
 
@@ -41,6 +44,7 @@ raxmlHPC-PTHREADS-SSE3 -T 4 -p 12345 -m MULTIGAMMA -s $y.phy -n $y
 raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m MULTIGAMMA -s $y.phy -n $y
 ```
 
+******
 ******
 
 # BEAST
