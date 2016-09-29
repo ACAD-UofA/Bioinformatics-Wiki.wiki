@@ -1,4 +1,4 @@
-> Considering an alignment file in phylip format "FileName.phy", where y=FileName
+> Considering an alignment file in phylip format *"FileName.phy"*, where **y=FileName**
 
 > Or in a script:
 
@@ -12,6 +12,15 @@ http://mcinerneylab.com/software/modelgenerator/
 `java -jar ./modelgenerator.jar $y.phy 6`
 
 > Where 6 is the number of Gamma categories
+
+## PartitionFinder
+http://www.robertlanfear.com/partitionfinder/
+
+******
+******
+
+# PhyML
+
 
 ******
 ******
