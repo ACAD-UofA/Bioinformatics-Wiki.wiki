@@ -27,7 +27,7 @@ apm uninstall autocomplete-plus # Now bundled with Atom
 
 
 ### Add keyboard shortcuts in keymap.cson
-> cmd+shift+P -> Application: Open your keymap)
+> cmd+shift+P -> Application:  Open your keymap)
 
 ```
 'body':
