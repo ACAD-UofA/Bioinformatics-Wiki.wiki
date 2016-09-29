@@ -20,12 +20,19 @@ http://www.robertlanfear.com/partitionfinder/
 ******
 
 # PhyML
+> Rapid Maximum Likelihood phylogenetic method
 
+> Good for medium to large alignments (e.g., 150 WMG)
+
+https://github.com/stephaneguindon/phyml
 
 ******
 ******
 
 # RAxML
+> Very rapid Maximum Likelihood phylogenetic method
+
+> Good for large and very large alignments (full exomes, or hundreds of taxa)
 
 http://sco.h-its.org/exelixis/web/software/raxml/index.html
 
