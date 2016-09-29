@@ -6,10 +6,8 @@
 
 ## Command line examples
 > Considering an alignment file in phylip format "FileName.phy", where y=FileName
-
 > Or in a script:
-
-`y=${1/\.*/}`
+> `y=${1/\.*/}`
 
 #### For DNA alignment
 
@@ -31,3 +29,5 @@
 raxmlHPC-PTHREADS-SSE3 -T 4 -p 12345 -m MULTIGAMMA -s $y.phy -n $y
 raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m MULTIGAMMA -s $y.phy -n $y
 ```
+
+******
