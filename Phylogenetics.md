@@ -1,15 +1,15 @@
-> Considering an alignment file in phylip format *"FileName.phy"*, where **y=FileName**
+> Considering an alignment file in phylip format *"FileName.phy"*, where **Y=FileName**
 
 > Or in a script:
 
-> `y=${1/\.*/}`
+> `Y=${1/\.*/}`
 
 ******
 # Substitution model and Partitioning
 ## ModelGenerator
 http://mcinerneylab.com/software/modelgenerator/
 
-`java -jar ./modelgenerator.jar $y.phy 6`
+`java -jar ./modelgenerator.jar ${Y}.phy 6`
 
 > Where 6 is the number of Gamma categories
 
@@ -39,10 +39,10 @@ https://github.com/stephaneguindon/phyml
 # --free rates
 
 > Without bootstrap
-phyml --input $y.phy --datatype nt --model HKY85 -f m --ts/tv e --pinv 0 --nclasses 6 --alpha e --search BEST
+phyml --input ${Y}.phy --datatype nt --model HKY85 -f m --ts/tv e --pinv 0 --nclasses 6 --alpha e --search BEST
 
 > Without aLRT statistics (bootstrap approximate)
-phyml --input $y.phy --datatype nt --model HKY85 --bootstrap -1 -f m --ts/tv e --pinv 0 --nclasses 6 --alpha e --search BEST
+phyml --input ${Y}.phy --datatype nt --model HKY85 --bootstrap -1 -f m --ts/tv e --pinv 0 --nclasses 6 --alpha e --search BEST
 ```
 
 ******
@@ -61,22 +61,22 @@ http://sco.h-its.org/exelixis/web/software/raxml/hands_on.html
 ### For DNA alignment
 
 #### Without bootstrap
-`raxmlHPC-PTHREADS-SSE3 -T 4 -p 12345 -m GTRGAMMA -s $y.phy -n $y`
+`raxmlHPC-PTHREADS-SSE3 -T 4 -p 12345 -m GTRGAMMA -s ${Y}.phy -n ${Y}`
 
 > -T4           Runs on 4 cores
 
 > -m GTRGAMMA   Runs using GTR substitution model and Gamma model of rate heterogeneity
 
 #### With 500 rapid bootstrap
-'raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m GTRGAMMA -s $y.phy -n $y'
+'raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m GTRGAMMA -s ${Y}.phy -n ${Y}'
 
 
 ### For multiState data (e.g., SNPs or morphological data)
 > Default model is GTR, see tutorial for further option (-K ORDERED|MK|GTR)
 
 ```
-raxmlHPC-PTHREADS-SSE3 -T 4 -p 12345 -m MULTIGAMMA -s $y.phy -n $y
-raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m MULTIGAMMA -s $y.phy -n $y
+raxmlHPC-PTHREADS-SSE3 -T 4 -p 12345 -m MULTIGAMMA -s ${Y}.phy -n ${Y}
+raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m MULTIGAMMA -s ${Y}.phy -n ${Y}
 ```
 
 ******
