@@ -14,7 +14,26 @@ Excel spreadsheet in **Example_Data_Index1/BarcodeDemux_FileBuilder.xlsx** can b
 ## Step2 - Paleomix
 #### In /2_Paleomix
 
-### Instructions to install Paleomix on a mac
+
+## Further steps
+#### Complexity estimate with PreSeq
+
+```
+mkdir 5_Complexity
+cd 5_Complexity
+
+for i in ../3_Map_BWA_AdapterRemovalPE_sabre/*R1R2_Collapsed_QualMap30_Sort.bam; do \
+COUNT=`samtools view -c $i`; \
+STEP=`echo "scale=2; $COUNT/10" | bc`; \
+preseq c_curve -v  -s $STEP -o $(basename "${i/_QualMap30_Sort\.bam/_complexity.txt}") -B $i 2> $(basename "${i/_QualMap30_Sort\.bam/_complexity_summary.txt}"); \
+done
+```
+
+
+
+
+
+## Instructions to install Paleomix on a mac
 
 http://paleomix.readthedocs.org/en/latest/
 
@@ -26,7 +45,7 @@ Install Paleomix and Pysam
 
 'sudo pip install paleomix'
 
-#### Install other soft
+#### Install software dependencies
 Samtools/BCFtools/HTSlib
 
 http://www.htslib.org/download/
