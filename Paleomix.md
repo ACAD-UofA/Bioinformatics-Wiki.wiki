@@ -15,6 +15,7 @@ Excel spreadsheet in **Example_Data_Index1/BarcodeDemux_FileBuilder.xlsx** can b
 #### In /2_Paleomix
 
 
+
 ## Further steps
 #### Complexity estimate with PreSeq
 
@@ -28,9 +29,6 @@ STEP=`echo "scale=2; $COUNT/10" | bc`; \
 preseq c_curve -v  -s $STEP -o $(basename "${i/_QualMap30_Sort\.bam/_complexity.txt}") -B $i 2> $(basename "${i/_QualMap30_Sort\.bam/_complexity_summary.txt}"); \
 done
 ```
-
-
-
 
 
 ## Instructions to install Paleomix on a mac
@@ -51,6 +49,7 @@ Samtools/BCFtools/HTSlib
 http://www.htslib.org/download/
 
 Picard Tools
+
 
 https://github.com/broadinstitute/picard/releases/tag/2.2.1
 
