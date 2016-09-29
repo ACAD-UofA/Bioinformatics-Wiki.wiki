@@ -1,28 +1,39 @@
-# RAxML
-
-> http://sco.h-its.org/exelixis/web/software/raxml/index.html
-
-> http://sco.h-its.org/exelixis/web/software/raxml/hands_on.html
-
-## Command line examples
 > Considering an alignment file in phylip format "FileName.phy", where y=FileName
+
 > Or in a script:
+
 > `y=${1/\.*/}`
 
-#### For DNA alignment
 
-###### Without bootstrap
+# Substitution model and Partitioning
+## ModelGenerator
+http://mcinerneylab.com/software/modelgenerator/
+
+`java -jar ./modelgenerator.jar $y.phy 6`
+
+> Where 6 is the number of Gamma categories
+
+# RAxML
+
+http://sco.h-its.org/exelixis/web/software/raxml/index.html
+
+http://sco.h-its.org/exelixis/web/software/raxml/hands_on.html
+
+## Command line examples
+### For DNA alignment
+
+#### Without bootstrap
 `raxmlHPC-PTHREADS-SSE3 -T 4 -p 12345 -m GTRGAMMA -s $y.phy -n $y`
 
 > -T4           Runs on 4 cores
 
 > -m GTRGAMMA   Runs using GTR substitution model and Gamma model of rate heterogeneity
 
-###### With 500 rapid bootstrap
+#### With 500 rapid bootstrap
 'raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m GTRGAMMA -s $y.phy -n $y'
 
 
-#### For multiState data (e.g., SNPs or morphological data)
+### For multiState data (e.g., SNPs or morphological data)
 > Default model is GTR, see tutorial for further option (-K ORDERED|MK|GTR)
 
 ```
@@ -31,3 +42,5 @@ raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m MULTIGAMMA -s $y.ph
 ```
 
 ******
+
+# BEAST
