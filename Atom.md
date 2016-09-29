@@ -2,18 +2,11 @@
 
 https://atom.io/
 
-## Atom/Install Shell Commands
-> for setting 'atom' and 'apm' in path
+## To set 'atom' and 'apm' in path
 
-## Some useful packages
+> Go to Atom/Install Shell Commands in menu
 
-Script (run code within Atom)
-
-autocomplete-plus
-
-autocomplete-paths
-
-### Install pakcages in command line
+## Install packages in command line
 ```
 apm install script autocomplete-paths git-plus merge-conflicts sublime-style-column-selection
 
