@@ -1,6 +1,9 @@
 # epiPALEOMIX
 
-> Developped by Kristian Hanghøj
+> Developed by Kristian Hanghøj
 
-Available at https://bitbucket.org/khanghoj/epipaleomix
+Git repository available at https://bitbucket.org/khanghoj/epipaleomix
+
+Wiki available at https://bitbucket.org/khanghoj/epipaleomix/wiki/Home
+
 Paper available at http://mbe.oxfordjournals.org.proxy.library.adelaide.edu.au/content/early/2016/09/23/molbev.msw184.abstract
