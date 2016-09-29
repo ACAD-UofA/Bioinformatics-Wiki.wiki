@@ -26,6 +26,25 @@ http://www.robertlanfear.com/partitionfinder/
 
 https://github.com/stephaneguindon/phyml
 
+## Command line examples
+```
+# -d	nucleotide
+# -m	specified model of evolution (e.g. HKY85, TN93, GTR...)
+# -t	Ti/Tv estimated
+# -v	estimated proportion of invariant sites
+# -c	6 rate categories
+# -a	estimated gamma shape parameter
+
+# --print site lnl
+# --free rates
+
+> Without bootstrap
+phyml --input $y.phy --datatype nt --model HKY85 -f m --ts/tv e --pinv 0 --nclasses 6 --alpha e --search BEST
+
+> Without aLRT statistics (bootstrap approximate)
+phyml --input $y.phy --datatype nt --model HKY85 --bootstrap -1 -f m --ts/tv e --pinv 0 --nclasses 6 --alpha e --search BEST
+```
+
 ******
 ******
 
