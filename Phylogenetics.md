@@ -1,4 +1,4 @@
-> Considering an alignment file in phylip format *"FileName.phy"*, where **Y=FileName**
+> Considering an alignment file *"FileName.phy"*, where **Y=FileName**
 
 > Or in a script:
 
