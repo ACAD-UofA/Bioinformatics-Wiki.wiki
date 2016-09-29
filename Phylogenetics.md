@@ -91,4 +91,6 @@ raxmlHPC-PTHREADS-SSE3 -T 4 -f a -p 12345 -x 12345 -N 500 -m MULTIGAMMA -s ${Y}.
 ******
 
 # BEAST
-Developper tutorials: `http://beast.bio.ed.ac.uk/tutorials`
+v 1.x Developer tutorials: `http://beast.bio.ed.ac.uk/tutorials`
+
+v 2.x Develper tutorials: `http://beast2.org/tutorials/`
