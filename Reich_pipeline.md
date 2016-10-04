@@ -33,10 +33,15 @@ nSPLIT=48
 ### 1. SortBam
 
 >  $SAMTOOLS sort -n $IN $OUT
+
 >  # Options:
+
 >     -n: Sort by read names rather than by chromosomal coordinates.
+
 >     -o: Output the final alignment to the standard output.
+
 >     -m INT: Approximately the maximum required memory per thread. [500000000]
+
 >     -l: compression level - works?
 
 sort -> convert to sam -> cut tags -> convert to bam
