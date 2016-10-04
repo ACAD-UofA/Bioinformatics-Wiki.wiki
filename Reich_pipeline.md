@@ -2,23 +2,23 @@
 
 Pipeline:
 
-         1. SortSplitBam
+1. SortSplitBam
 
-         2. TrimReadGroup
+2. TrimReadGroup
 
-         3. BwaAln             # bwa aln
+3. BwaAln             # bwa aln
 
-         4. BwaSampe           # bwa sampe
+4. BwaSampe           # bwa sampe
 
-         5. SplitByChromosome  # merge split files and (re)split by chromosome
+5. SplitByChromosome  # merge split files and (re)split by chromosome
 
-         6. RmDup_BuildIndex   # samtools rmdup + index
+6. RmDup_BuildIndex   # samtools rmdup + index
 
-         7. RealignTarget      # gatk indel realign target creator
+7. RealignTarget      # gatk indel realign target creator
 
-         8. IndelRealigner     # gatk indel realigner
+8. IndelRealigner     # gatk indel realigner
 
-         9. UnifiedGenotyper   # gatk unifiedGenotyper
+9. UnifiedGenotyper   # gatk unifiedGenotyper
 
 ```
 InBAM=$1
