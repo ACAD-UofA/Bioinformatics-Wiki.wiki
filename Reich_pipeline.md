@@ -32,7 +32,7 @@ nSPLIT=48
 
 ### 1. SortBam
 
->  $SAMTOOLS sort -n $IN $OUT
+> Usage: `$SAMTOOLS sort -n $IN $OUT`
 
 >  # Options:
 
@@ -56,9 +56,11 @@ sort -> convert to sam -> cut tags -> convert to bam
  nREADS=$( samtools idxstats $InBAM | cut -f 3,4 | sed 's/\t/+/;s/^/.+/' | bc | tail -1 )
  echo nREADS
 ```
- > -@ > 16 is not recommend as samtools will make >2 temporary disk files per thread.
-   Also, '-l 0' option is not recommended unless disk space > 5x input file.
-   Last, '-S -1' (fast compression) can be used instead of '-Su' (uncompressed)  
+> -@ > 16 is not recommend as samtools will make >2 temporary disk files per thread.
+
+> Also, '-l 0' option is not recommended unless disk space > 5x input file.
+
+> Last, '-S -1' (fast compression) can be used instead of '-Su' (uncompressed)  
 
  ```
  tmpOut=$tmpDir/out/$(basename $InBAM)".bam"
@@ -80,11 +82,14 @@ $MERGE_TRIM_READS_BAM --keepOrig -o $OUT --log $OUT.trim.log /dev/stdin
 
 ### 3. BwaAln
 
-> Usage:   bwa aln [options] <prefix> <in.fq>
- # Options:
-         -t INT    number of threads [1]
-         -q INT    quality threshold for read trimming down to 35bp [0]
-         -b        the input read file is in the BAM format
+> Usage:   `bwa aln [options] <prefix> <in.fq>`
+
+> # Options:
+>      -t INT    number of threads [1]
+
+>      -q INT    quality threshold for read trimming down to 35bp [0]
+
+>      -b        the input read file is in the BAM format
 ```
     ($BWA aln -q 15 -t 2 $REF1 -b1 $IN > $OUT.sai1 ) >& $OUT.sai1.oe
     ($BWA aln -q 15 -t 2 $REF1 -b2 $IN > $OUT.sai2 ) >& $OUT.sai2.oe
@@ -92,14 +97,16 @@ $MERGE_TRIM_READS_BAM --keepOrig -o $OUT --log $OUT.trim.log /dev/stdin
 
 ### 4. BwaSampe
 
-> Usage: bwa sampe [options] <prefix> <in1.sai> <in2.sai> <in1.fq> <in2.fq>
-    # Options:
+> Usage: `bwa sampe [options] <prefix> <in1.sai> <in2.sai> <in1.fq> <in2.fq>`
+  # Options:
+```    
       -r STR   read group header line such as '@RG\tID:foo\tSM:bar' [null]
       -P       preload index into memory (for base-space reads only)
       -o INT   maximum occurrences for one end [100000]
-    # Notes: 1. For SOLiD reads, <in1.fq> corresponds R3 reads and <in2.fq> to F3.
->             2. For reads shorter than 30bp, applying a smaller -o is recommended to
-               to get a sensible speed at the cost of pairing accuracy.
+```
+> # Notes:
+1. For SOLiD reads, <in1.fq> corresponds R3 reads and <in2.fq> to F3.
+2. For reads shorter than 30bp, applying a smaller -o is recommended to get a sensible speed at the cost of pairing accuracy.
 
 ```
 $BWA sampe  $REF $OUT.sai1 $OUT.sai2 $IN $IN | $SAMTOOLS view -Su - | $SAMTOOLS sort -o -@ 2 -m 3G - $OUT.sort) >& $OUT.sais2aln.oe
