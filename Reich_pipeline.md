@@ -32,9 +32,9 @@ nSPLIT=48
 
 ### 1. SortBam
 
-> Usage: `$SAMTOOLS sort -n $IN $OUT`
+**Usage:** `$SAMTOOLS sort -n $IN $OUT`
 
->  # Options:
+**Options:**
 
 >     -n: Sort by read names rather than by chromosomal coordinates.
 
@@ -84,7 +84,7 @@ $MERGE_TRIM_READS_BAM --keepOrig -o $OUT --log $OUT.trim.log /dev/stdin
 
 > Usage:   `bwa aln [options] <prefix> <in.fq>`
 
-> # Options:
+> **Options:**
 >      -t INT    number of threads [1]
 
 >      -q INT    quality threshold for read trimming down to 35bp [0]
@@ -97,14 +97,15 @@ $MERGE_TRIM_READS_BAM --keepOrig -o $OUT --log $OUT.trim.log /dev/stdin
 
 ### 4. BwaSampe
 
-> Usage: `bwa sampe [options] <prefix> <in1.sai> <in2.sai> <in1.fq> <in2.fq>`
-  # Options:
+**Usage:** `bwa sampe [options] <prefix> <in1.sai> <in2.sai> <in1.fq> <in2.fq>`
+
+**Options:**
 ```    
       -r STR   read group header line such as '@RG\tID:foo\tSM:bar' [null]
       -P       preload index into memory (for base-space reads only)
       -o INT   maximum occurrences for one end [100000]
 ```
-> # Notes:
+**Notes:**
 1. For SOLiD reads, <in1.fq> corresponds R3 reads and <in2.fq> to F3.
 2. For reads shorter than 30bp, applying a smaller -o is recommended to get a sensible speed at the cost of pairing accuracy.
 
