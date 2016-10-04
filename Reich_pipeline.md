@@ -196,3 +196,37 @@ OUT=$DIR/realign/$ID/$chr.realign.filt.vcf
       -filterName HighDP \
       -maskName NotInMask) >& $ID.realign.$chr.filt.vcf.oe
 ```
+
+***
+## Reich Pipeline projectDir Setup
+
+The pipeline requires a projectDir:
+
+```
+projectDir/
+├── tools/
+│   ├── addRG_CTEAM
+│   ├── bwa.v0.5.10
+│   ├── gatk.v2.5-2.jar
+│   ├── java -> /groups/cbi/WGA/tools/jre1.7.0_21/bin/java
+│   ├── mergeTrimReadsBAM
+│   ├── removeTagsMapping
+│   └── samtools.v0.1.18_r580
+└── reference/
+    ├── dbsnp_137.b37.vcf
+    ├── dbsnp_137.b37.vcf.idx
+    ├── hs37d5.dict
+    ├── hs37d5.fa
+    ├── hs37d5.fa.fai
+    ├── hs37d5.fa.gz
+    ├── hs37d5.fa.gz.amb
+    ├── hs37d5.fa.gz.ann
+    ├── hs37d5.fa.gz.bwt
+    ├── hs37d5.fa.gz.fai
+    ├── hs37d5.fa.gz.pac
+    ├── hs37d5.fa.gz.rbwt
+    ├── hs37d5.fa.gz.rpac
+    ├── hs37d5.fa.gz.rsa
+    ├── hs37d5.fa.gz.sa
+    └── hs37m_mask35_50.flt.bed.gz
+```
