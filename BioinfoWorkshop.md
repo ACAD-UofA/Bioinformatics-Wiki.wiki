@@ -1,6 +1,16 @@
 # VM setup for BioinfoWorkshop
 ###### From Bioinfo ACAD 2015
 
+## Install No Machine (old version) on PC of computer suite
+Windows Installer http://tinyurl.com/lcn3ns8
+
+Mac Installer http://tinyurl.com/mnm23ew
+
+## ITS profile for workshop
+Username: bioworkshop12
+
+Password: Passw0rd!
+
 ## Build Master VM
 *Access and security - Keypairs/import keypair*
 
