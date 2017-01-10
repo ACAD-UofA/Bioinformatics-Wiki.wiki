@@ -1,7 +1,7 @@
 # NGS processing pipeline
 ###### SABRE for demultiplexing then paleomix for data processing – Julien Soubrier - 05.2016
 ###### Scripts are available at:
-> https://bitbucket.org/acadbioinfo/acad_ngs_pipeline
+> https://bitbucket.org/acadbioinfo/acad_ngs_pipeline/src (CurrentVersion)
 
 ## Step1 - Demultiplexing
 #### In /1_Demux
