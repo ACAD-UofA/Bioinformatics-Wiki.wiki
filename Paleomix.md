@@ -1,5 +1,7 @@
 # NGS processing pipeline
 ###### SABRE for demultiplexing then paleomix for data processing – Julien Soubrier - 05.2016
+###### Scripts are available at:
+> https://bitbucket.org/acadbioinfo/acad_ngs_pipeline
 
 ## Step1 - Demultiplexing
 #### In /1_Demux
@@ -13,8 +15,14 @@ Excel spreadsheet in **Example_Data_Index1/BarcodeDemux_FileBuilder.xlsx** can b
 
 ## Step2 - Paleomix
 #### In /2_Paleomix
+* 000_Run_bam_pipeline.sh
+> Runs Paleomix using the makefile generated after demultiplexing
 
+* 000_PaleoStats.sh
+> Generates a table with useful stats
 
+* 000_CallWMGConsensus.sh
+> Calls SNPs and generate a consensus mito genome with pre-defined depth and quality thresholds bellow which bases are called 'N'
 
 ## Further steps
 #### Complexity estimate with PreSeq
