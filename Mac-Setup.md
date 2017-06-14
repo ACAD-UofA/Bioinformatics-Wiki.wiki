@@ -1,4 +1,4 @@
-# Mounting clusters
+# Mounting server filesystems for direct access on a workstation
 ### Install SSHFS
 Install both FUSE For Mac and SSHFS from: https://osxfuse.github.io/
 
