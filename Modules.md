@@ -9,21 +9,30 @@ export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
 Avoid modules with <i>foss-2016a</i> in the name, instead favour modules with <i>foss-2016b</i>.
 
 List all available modules:
-```
-module avail
-```
+<pre>
+$ <b>module avail</b>
+</pre>
 Search for modules named 'python':
-```
-module spider python
-```
+<pre>
+$ <b>module spider python</b>
+</pre>
 Load a python module
-```
-module load Python
-```
+<pre>
+$ <b>module load Python</b>
+</pre>
 Load a specific version of the python module
-```
-module load Python/2.7.13-foss-2016b
-```
+<pre>
+$ <b>module load Python/2.7.13-foss-2016b</b>
+</pre>
+Unload the python module
+<pre>
+$ <b>module unload Python</b>
+</pre>
+List currently loaded modules
+<pre>
+$ <b>module list</b>
+</pre>
+
 
 
 # How commands are executed
