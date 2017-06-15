@@ -72,11 +72,15 @@ Now logout from the server and attempt to login again. You should not receive a 
 # Setting up your SSH config file
 So now you can logon without a password, but you still need to remember the hostname and type in your tediously long username. These are newbie problems and we don't have to stand for that! On your workstation, you will need to edit the ssh config file for your user. You can find the location of this file by opening a Terminal and typing `echo $HOME/.ssh/config`. Edit this file so that it contains the following (appropriately changed for your username):
 
-	Host acad2
-	  User a1158147
-	  HostName acad2.rc.adelaide.edu.au
-	  ServerAliveInterval 60
+<pre>
+Host acad2
+  User a1158147
+  HostName acad2.rc.adelaide.edu.au
+  ServerAliveInterval 60
+</pre>
 
 You may add additional entries for other hosts. Now you can logon like so:
 
-	$ ssh acad2
+<pre>
+$ <b>ssh acad2</b>
+</pre>
