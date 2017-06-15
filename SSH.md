@@ -3,7 +3,7 @@ SSH is a protocol for logging into remote systems and is used exclusively for ac
 # Logging on for the first time (from a Mac or Linux)
 Open a Terminal. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($). Using the `ssh` command, specify your university username and the hostname of the target server. You will be prompted for your university password. See the example session below.
 
-<tt>
+<pre>
 grg@IonTorrent:~$ ssh a1158147@acad2.rc.adelaide.edu.au
 *****************************************************************************
 ************************The University Of Adelaide***************************
@@ -47,7 +47,7 @@ a2158147@acad2.rc.adelaide.edu.au's password: **PASSWORD**
 Last login: Never logged on
 Kickstarted on 2015-02-12
 [a1158147@acad2 ~]$ 
-</tt>
+</pre>
 
 You can logout from the server at any time by typing `exit`. Alternatively, you can send the End Of File (EOF) character to the shell by typing `CTRL-d` (press 'd' while holding the control key).
 
