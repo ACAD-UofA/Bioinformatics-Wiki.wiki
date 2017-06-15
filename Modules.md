@@ -89,3 +89,25 @@ $ <b>file /usr/share/lmod/lmod/libexec/lmod</b>
 </pre>
 
 The `module` command is a shell function. The shell is a fully [[turing-complete|https://en.wikipedia.org/wiki/Turing_completeness]] programming language, and as such functions can be written in this language. `type` shows us the function definition. This function evaluates whatever is in the `LMOD_CMD` environment variable and passes it the 'bash' parameter and also any additional parameters given to the module command (`$@`). `file` shows the type of file for the `lmod` executable. Lmod is written in the Lua programming language.
+
+
+# Location of modules
+
+Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we find that lmod looks for modules in directories listed in the `MODULEPATH` environment variable. Actually, when we load a module, lmod looks in the MODULEPATH directories for a script (written in either the TCL or Lua programming languages) with the corresponding name and then runs that script. The module script for the software is responsible for modifying PATH and other environment variables, and may load additional modules which are dependencies. So the software might really be installed anywhere, as long as the module script for that software modifies the `PATH` appropriately, it will function seamlessly.
+
+<pre>
+$ <b>echo $MODULEPATH</b>
+/apps/modules/all:/usr/share/modulefiles/Linux:/usr/share/modulefiles/Core:/usr/share/lmod/lmod/modulefiles/Core
+$ <b>ls /apps/modules/all</b>
+AdapterRemoval  Autoconf   BEDOPS     Bison    BWA        CMake      ExaML          foss     gdsl         gnuplot  Java           libpng       M4         ncurses   Pango      PLINK   R          Szip        toolshed
+AdmixTools      Automake   BEDTools   BLAST    bwa-meth   cURL       expat          GATK     gettext      gompi    Kaiju          libreadline  MAFFT      netCDF    parallel   preseq  RAxML      tabix       treemix
+Anaconda2       Autotools  binutils   BLAST+   bwa-pssm   cutadapt   FastQC         GCC      GHC          GSL      libcerf        LibTIFF      mapDamage  numactl   PCRE       PROJ    SAMtools   taxator-tk  VCFtools
+Anaconda3       BCFtools   bioawk     Boost    bzip2      Doxygen    FASTX-Toolkit  GCCcore  ghostscript  HDF5     libevent       libtool      mash       OpenBLAS  Perl       Pysam   ScaLAPACK  Tcl         XZ
+angsd           bcl2fastq  Biopython  Bowtie   cairo      EasyBuild  FFTW           GDAL     GMAP-GSNAP   HTSlib   libgtextutils  libxml2      metafast   OpenMPI   picard     Python  seqtk      Tk          zlib
+ART             bedops     Bismark    Bowtie2  capnproto  EIGENSOFT  flex           GDB      GMP          hwloc    libjpeg-turbo  libxslt      NASM       paleomix  PileOMeth  QIIME   SQLite     tmux
+$ <b>ls /apps/modules/all/Python/</b>
+2.7.11-foss-2016a
+2.7.13-foss-2016b.lua
+</pre>
+
+# ACAD modules
