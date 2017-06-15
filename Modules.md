@@ -34,7 +34,7 @@ $ <b>module list</b>
 </pre>
 
 # How commands are executed
-When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. And if no corresponding command is found, an error is reported.
+When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. If the command exists in multiple places, the first one takes precedence (builtin,alias,function,order in PATH) and if no corresponding command is found, an error is reported.
 
 `PATH` is a special _environment variable_ containing a colon separated list of directories. You can look at the value of an environment variable using the `echo` builtin. Note that when referring to environment variables, the variable has a dollar symbol prefix.
 <pre>
@@ -53,7 +53,13 @@ $ <b>type fixworldpoverty</b>
 -bash: type: fixworldpoverty: not found
 </pre>
 
-Note that when we asked for the `type` of command `vim`, we were told its location.
+Note that when we asked for the `type` of command `vim`, we were told its location. For the `ls` command, we're told its an alias and what the alias is. An alias is a simple translation of one command into another command, and in this case `ls` is an alias to `ls --color=auto`. In fact, `ls` is a standalone program and the alias gives it a default parameter without it having to be typed in full each time. We can find the location of `ls` in the PATH too, using the `which` command.
+
+<pre>
+$ <b>which ls</b>
+alias ls='ls --color=auto'
+        /bin/ls
+</pre>
 
 # The module system modifies your PATH
 The `module` command can be used to <i>load</i> or <i>unload</i> software. Loading software causes new directories to be prepended to your `PATH`.
