@@ -1,9 +1,9 @@
 SSH is a protocol for logging into remote systems and is used exclusively for access to ACAD servers. If you are on a Mac, you already have SSH installed and can access it from a Terminal. For windows users, please install [[PuTTY|https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html]].
 
 # Logging in for the first time (from a Mac or Linux)
-Here we describe logging in to ACAD2, however the same procedure applies for accessing ACAD1 and AFW. Please adjust the hostname as appropriate. Open a Terminal. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($).
+Open a Terminal. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($). Using the `ssh` command, specify your university username and the hostname of the target server. See the example session below, where input typed by the user is in **bold** type.
 
-	grg@IonTorrent:~$ ssh a2158147@acad2.rc.adelaide.edu.au
+	grg@IonTorrent:~$ **ssh a1158147@acad2.rc.adelaide.edu.au**
 	*****************************************************************************
 	************************The University Of Adelaide***************************
 	*******************************SECURED LOGIN*********************************
@@ -41,7 +41,7 @@ Here we describe logging in to ACAD2, however the same procedure applies for acc
 	*****************************************************************************
 
 
-	a2158147@acad2.rc.adelaide.edu.au's password:
+	a2158147@acad2.rc.adelaide.edu.au's password: **PASSWORD**
 	
 	Last login: Never logged on
 	Kickstarted on 2015-02-12
