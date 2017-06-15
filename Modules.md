@@ -1,7 +1,7 @@
 In order to provide users with access to a range of software, the ACAD servers provide a number of software _modules_ via [[lmod|http://lmod.readthedocs.io/en/latest/]]. Typically, the user will need to load a module or modules prior to running an analyses. Please read the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]] for the complete details on how the module system functions. Below is a basic introduction, including a more specific description on how modules are used on the ACAD servers.
 
 
-# TLDR
+# Quick start
 Add the following to your ~/.bash_profile
 <pre>
 export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
@@ -32,8 +32,6 @@ List currently loaded modules
 <pre>
 $ <b>module list</b>
 </pre>
-
-
 
 # How commands are executed
 When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. And if no corresponding command is found, an error is reported.
@@ -66,3 +64,22 @@ $ <b>module load Python</b>
 $ <b>echo $PATH</b>
 /apps/software/Python/2.7.13-foss-2016b/bin:/apps/software/SQLite/3.13.0-foss-2016b/bin:/apps/software/Tcl/8.6.5-foss-2016b/bin:/apps/software/libreadline/6.3-foss-2016b/bin:/apps/software/ncurses/6.0-foss-2016b/bin:/apps/software/bzip2/1.0.6-foss-2016b/bin:/apps/software/FFTW/3.3.4-gompi-2016b/bin:/apps/software/OpenBLAS/0.2.18-GCC-5.4.0-2.26-LAPACK-3.6.1/bin:/apps/software/OpenMPI/1.10.3-GCC-5.4.0-2.26/bin:/apps/software/hwloc/1.11.3-GCC-5.4.0-2.26/sbin:/apps/software/hwloc/1.11.3-GCC-5.4.0-2.26/bin:/apps/software/numactl/2.0.11-GCC-5.4.0-2.26/bin:/apps/software/binutils/2.26-GCCcore-5.4.0/bin:/apps/software/GCCcore/5.4.0/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin
 </pre>
+
+
+# `module` is a shell function
+
+<pre>
+$ <b>type module</b>
+module is a function
+module () 
+{ 
+    eval $($LMOD_CMD bash "$@");
+    [ $? = 0 ] && eval $(${LMOD_SETTARG_CMD:-:} -s sh)
+}
+$ <b>echo $LMOD_CMD</b>
+/usr/share/lmod/lmod/libexec/lmod
+$ <b>file /usr/share/lmod/lmod/libexec/lmod</b>
+/usr/share/lmod/lmod/libexec/lmod: a /usr/bin/lua script text executable
+</pre>
+
+The `module` command is a shell function. The shell is a fully [[turing-complete|https://en.wikipedia.org/wiki/Turing_completeness]] programming language, and as such functions can be written in this language. `type` shows us the function definition. This function evaluates whatever is in the `LMOD_CMD` environment variable and passes it the 'bash' parameter and also any additional parameters given to the module command (`$@`). `file` shows the type of file for the `lmod` executable. Lmod is written in the Lua programming language.
