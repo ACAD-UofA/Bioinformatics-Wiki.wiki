@@ -6,7 +6,7 @@ Open a Terminal. You will see a prompt in the terminal, likely containing your u
 ```
 asdf
 asdf
-asdf
+**asdf**
 asdf
 ```
 
