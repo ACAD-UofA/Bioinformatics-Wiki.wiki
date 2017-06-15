@@ -1,6 +1,6 @@
-SSH is a protocol for logging into remote systems and is used exclusively for access to ACAD servers. If you are on a Mac, you already have SSH installed and can access it from a `Terminal`. For windows users, please install [[PuTTY|https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html]].
+SSH is a protocol for logging into remote systems and is used exclusively for access to ACAD servers. If you are on a Mac, you already have SSH installed and can access it from a `Terminal`. The following information applies to Mac or Linux users. For windows users, please install [[PuTTY|https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html]] and alter the instructions as appropriate.
 
-# Logging on for the first time (from a Mac or Linux)
+# Logging on for the first time
 Open a `Terminal`. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($). Using the `ssh` command, specify your university username and the hostname of the target server. You will be prompted for your university password. In the example sessions below, commands to be typed are shown in <b>bold</b> to distinguish them from other text appearing in the terminal.
 
 <pre>
