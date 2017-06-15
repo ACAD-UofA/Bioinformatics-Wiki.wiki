@@ -8,11 +8,11 @@ export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
 </pre>
 Avoid modules with <i>foss-2016a</i> in the name, instead favour modules with <i>foss-2016b</i>.
 
-List all available modules:
+List all available modules
 <pre>
 $ <b>module avail</b>
 </pre>
-Search for modules named 'python':
+Search for modules named 'python'
 <pre>
 $ <b>module spider python</b>
 </pre>
