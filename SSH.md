@@ -42,7 +42,7 @@ prosecute any individuals that unlawfully access this system.
 *****************************************************************************
 
 
-a2158147@acad2.rc.adelaide.edu.au's password: <b>PASSWORD</b>
+a2158147@acad2.rc.adelaide.edu.au's password: <b>**PASSWORD**</b>
 
 Last login: Never logged on
 Kickstarted on 2015-02-12
@@ -57,13 +57,15 @@ In documentation, it is common to represent prompts with a singular dollar symbo
 # Setting up SSH keys
 Using SSH keys will allow you to login to a remote system without typing a password each time. On your workstation, open a terminal and type `ssh-keygen`. Just press `ENTER` at passphrase prompts, until the program completes. You have now created a pair of keys on your workstation. This pair of keys are linked to each other, and are known as public and private keys. You will retain the private key on your workstation and the public key will be copied into a specific directory on the server. Follow the directions below to copy the private key and place it in the correct location on the server.
 
-	grg@IonTorrent:~$ scp $HOME/.ssh/id_rsa.pub a1158147@acad2.rc.adelaide.edu.au:
-	...
-	grg@IonTorrent:~$ ssh a1158147@acad2.rc.adelaide.edu.au
-	...
-	[a1158147@acad2 ~]$ mkdir -p $HOME/.ssh
-	[a1158147@acad2 ~]$ chmod 0700 $HOME/.ssh
-	[a1158147@acad2 ~]$ cat id_rsa.pub >> $HOME/.ssh/authorized_keys
+<pre>
+grg@IonTorrent:~$ <b>scp $HOME/.ssh/id_rsa.pub a1158147@acad2.rc.adelaide.edu.au:</b>
+...
+grg@IonTorrent:~$ <b>ssh a1158147@acad2.rc.adelaide.edu.au</b>
+...
+[a1158147@acad2 ~]$ <b>mkdir -p $HOME/.ssh</b>
+[a1158147@acad2 ~]$ <b>chmod 0700 $HOME/.ssh</b>
+[a1158147@acad2 ~]$ <b>cat id_rsa.pub >> $HOME/.ssh/authorized_keys</b>
+</pre>
 
 Now logout from the server and attempt to login again. You should not receive a password prompt. Please do not share your private key, as anyone with this file will be able to logon to the server as your user. To enjoy the same effect when loging on to each server, you need not create a new key pair, just copy your public key to the `.ssh` directory on the relevant server.
 
