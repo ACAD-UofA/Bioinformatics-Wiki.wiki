@@ -8,6 +8,10 @@ export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
 </pre>
 Avoid modules with <i>foss-2016a</i> in the name, instead favour modules with <i>foss-2016b</i>.
 
+Delete module cache, which may be required the first time you update your MODULEPATH.
+<pre>
+$ <b>rm -r $HOME/.lmod.d</b>
+</pre>
 List all available modules
 <pre>
 $ <b>module avail</b>
