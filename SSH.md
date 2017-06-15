@@ -73,4 +73,5 @@ So now you can logon without a password, but you still need to remember the host
 	  HostName acad2.rc.adelaide.edu.au
 	  ServerAliveInterval 60
 
-You may add additional entries for other hosts. Now you can logon with the following command: `ssh acad2`
+You may add additional entries for other hosts. Now you can logon like so:
+	$ ssh acad2
