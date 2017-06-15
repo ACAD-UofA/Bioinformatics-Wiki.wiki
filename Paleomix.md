@@ -1,3 +1,14 @@
+NOTE: instructions below may need to be modified to reflect migration of server modules circa April/May 2017. See [[Modules]].
+
+# Quickstart
+<pre>
+$ <b>export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH</b>
+$ <b>load paleomix-meta</b>
+$ <b>bam_pipeline run --jar-root $JAR_ROOT makefile.yaml</b>
+...
+</pre>
+
+
 # NGS processing pipeline
 ###### SABRE for demultiplexing then paleomix for data processing – Julien Soubrier - 05.2016
 ###### Scripts are available at:
