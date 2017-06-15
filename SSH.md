@@ -4,7 +4,7 @@ SSH is a protocol for logging into remote systems and is used exclusively for ac
 Open a Terminal. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($). Using the `ssh` command, specify your university username and the hostname of the target server. You will be prompted for your university password. See the example session below.
 
 <pre>
-grg@IonTorrent:~$ ssh a1158147@acad2.rc.adelaide.edu.au
+grg@IonTorrent:~$ <it>ssh a1158147@acad2.rc.adelaide.edu.au</it>
 *****************************************************************************
 ************************The University Of Adelaide***************************
 *******************************SECURED LOGIN*********************************
