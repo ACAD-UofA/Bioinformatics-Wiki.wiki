@@ -93,7 +93,7 @@ The `module` command is a shell function. The shell is a fully [[turing-complete
 
 # Location of modules
 
-Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we find that lmod looks for modules in directories listed in the `MODULEPATH` environment variable. Actually, when we load a module, lmod looks in the MODULEPATH directories for a script (written in either the TCL or Lua programming languages) with the corresponding name and then runs that script. The module script for the software is responsible for modifying PATH and other environment variables, and may load additional modules which are dependencies. So the software might really be installed anywhere, as long as the module script for that software modifies the `PATH` appropriately, it will function seamlessly.
+Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we find that lmod looks for modules in directories listed in the `MODULEPATH` environment variable. Actually, when we load a module, lmod looks in the MODULEPATH directories for a script (written in either the TCL or Lua programming languages) with the corresponding name and then runs that script. The module script for the software is responsible for modifying PATH and other environment variables, and may load additional modules which are dependencies. So the software might really be installed anywhere, as long as the module script for that software modifies the `PATH` accordingly.
 
 <pre>
 $ <b>echo $MODULEPATH</b>
@@ -126,6 +126,7 @@ $ <b>ls /apps/modules/all/Python/</b>
 # ACAD modules
 By modifying the `MODULEPATH`, we can tell lmod to search additional locations for module scripts.
 
+<pre>
 $ <b>ls /data/acad/apps/modules/all</b>
 AdapterRemoval  Boost      HTSlib  mapDamage        SAMtools
 ART             BWA        HUMAnN  paleomix-meta    SCons
@@ -135,3 +136,6 @@ $ <b>ls /data/acad/apps/modules/all/LMAT</b>
 1.2.6-foss-2016b.lua
 $ <b>export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH</b>
 $ <b>module load LMAT/1.2.6-foss-2016b</b>
+</pre>
+
+You can save your changes to the `MODULEPATH` by adding the export line to the file `$HOME/.bash_profile`, a script that is run by your shell when you logon.
