@@ -23,4 +23,11 @@ $ <b>type fixworldpoverty</b>
 Note that when we asked for the `type` of command `vim`, we were told its location.
 
 # The module system modifies your PATH
-The `module` command can be used to <i>load</i> or <i>unload</i> or <i>search</i> for available software modules.
+The `module` command can be used to <i>load</i> or <i>unload</i> software. Loading software causes new directories to be added to your `PATH`.
+<pre>
+$ <b>echo $PATH</b>
+/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin
+$ <b>module load BWA</b>
+$ <b>echo $PATH</b>
+/apps/software/Python/2.7.13-foss-2016b/bin:/apps/software/SQLite/3.13.0-foss-2016b/bin:/apps/software/Tcl/8.6.5-foss-2016b/bin:/apps/software/libreadline/6.3-foss-2016b/bin:/apps/software/ncurses/6.0-foss-2016b/bin:/apps/software/bzip2/1.0.6-foss-2016b/bin:/apps/software/FFTW/3.3.4-gompi-2016b/bin:/apps/software/OpenBLAS/0.2.18-GCC-5.4.0-2.26-LAPACK-3.6.1/bin:/apps/software/OpenMPI/1.10.3-GCC-5.4.0-2.26/bin:/apps/software/hwloc/1.11.3-GCC-5.4.0-2.26/sbin:/apps/software/hwloc/1.11.3-GCC-5.4.0-2.26/bin:/apps/software/numactl/2.0.11-GCC-5.4.0-2.26/bin:/apps/software/binutils/2.26-GCCcore-5.4.0/bin:/apps/software/GCCcore/5.4.0/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin
+</pre>
