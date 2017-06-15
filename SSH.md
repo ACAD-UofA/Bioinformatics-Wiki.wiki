@@ -1,6 +1,6 @@
 SSH is a protocol for logging into remote systems and is used exclusively for access to ACAD servers. If you are on a Mac, you already have SSH installed and can access it from a Terminal. For windows users, please install [[PuTTY|https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html]].
 
-# Logging in for the first time (from a Mac or Linux)
+# Logging on for the first time (from a Mac or Linux)
 Open a Terminal. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($). Using the `ssh` command, specify your university username and the hostname of the target server. You will be prompted for your university password. See the example session below.
 
 	grg@IonTorrent:~$ ssh a1158147@acad2.rc.adelaide.edu.au
@@ -59,10 +59,18 @@ Using SSH keys will allow you to login to a remote system without typing a passw
 	...
 	grg@IonTorrent:~$ ssh a1158147@acad2.rc.adelaide.edu.au
 	...
-	[a1158147@acad2 ~]$ mkdir -p .ssh
-	[a1158147@acad2 ~]$ chmod 0700 .ssh
-	[a1158147@acad2 ~]$ cat id_rsa.pub >> .ssh/authorized_keys
+	[a1158147@acad2 ~]$ mkdir -p $HOME/.ssh
+	[a1158147@acad2 ~]$ chmod 0700 $HOME/.ssh
+	[a1158147@acad2 ~]$ cat id_rsa.pub >> $HOME/.ssh/authorized_keys
 
-Now logout from the server.
+Now logout from the server and attempt to login again. You should not receive a password prompt. Please do not share your private key, as anyone with this file will be able to logon to the server as your user. To enjoy the same effect when loging on to each server, you need not create a new key pair, just copy your public key to the `.ssh` directory on the relevant server.
 
 # Setting up your SSH config file
+So now you can logon without a password, but you still need to remember the hostname and type in your tediously long username. These are newbie problems and we don't have to stand for that! On your workstation, you will need to edit the ssh config file for your user. You can find the location of this file by opening a Terminal and typing `echo $HOME/.ssh/config`. Edit this file so that it contains the following (appropriately changed for your username):
+
+	Host acad2
+	  User a1158147
+	  HostName acad2.rc.adelaide.edu.au
+	  ServerAliveInterval 60
+
+You may add additional entries for other hosts. Now you can logon with the following command: `ssh acad2`
