@@ -1,5 +1,13 @@
 In order to provide users with access to a range of software, the ACAD servers provide a number of software _modules_ via [[lmod|http://lmod.readthedocs.io/en/latest/]]. Typically, the user will need to loads a module or modules prior to running an analyses. Please read the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]] for the complete details on how the module system functions. Below is a basic introduction, including a more specific description on how modules are used on the ACAD servers.
 
+
+# TLDR
+Add the following to your ~/.bash_profile
+<pre>
+export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
+</pre>
+Avoid modules with <i>foss-2016a</i> in the name, instead favour modules with <i>foss-2016b</i>.
+
 # How commands are executed
 When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. And if no corresponding command is found, an error is reported.
 
