@@ -74,4 +74,5 @@ So now you can logon without a password, but you still need to remember the host
 	  ServerAliveInterval 60
 
 You may add additional entries for other hosts. Now you can logon like so:
+
 	$ ssh acad2
