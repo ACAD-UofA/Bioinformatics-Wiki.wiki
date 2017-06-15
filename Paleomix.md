@@ -1,6 +1,6 @@
 NOTE: instructions below may need to be modified to reflect migration of server modules circa April/May 2017. See [[Modules]].
 
-# Quickstart
+# Quick start
 <pre>
 $ <b>export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH</b>
 $ <b>load paleomix-meta</b>
