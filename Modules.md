@@ -8,6 +8,24 @@ export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
 </pre>
 Avoid modules with <i>foss-2016a</i> in the name, instead favour modules with <i>foss-2016b</i>.
 
+List all available modules:
+```
+module avail
+```
+Search for modules named 'python':
+```
+module spider python
+```
+Load a python module
+```
+module load Python
+```
+Load a specific version of the python module
+```
+module load Python/2.7.13-foss-2016b
+```
+
+
 # How commands are executed
 When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. And if no corresponding command is found, an error is reported.
 
