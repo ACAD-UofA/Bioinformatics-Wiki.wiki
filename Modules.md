@@ -3,7 +3,7 @@ In order to provide users with access to a range of software, the ACAD servers p
 # How commands are executed
 When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. And if no corresponding command is found, an error is reported.
 
-`PATH` is a special _environment variable_ containing a colon separated list of directories. You can look at the value of an environment variable using the `echo` builtin.
+`PATH` is a special _environment variable_ containing a colon separated list of directories. You can look at the value of an environment variable using the `echo` builtin. Note that when referring to environment variables, the variable has a dollar symbol prefix.
 <pre>
 $ <b>echo $PATH</b>
 /usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin
@@ -21,3 +21,6 @@ $ <b>type fixworldpoverty</b>
 </pre>
 
 Note that when we asked for the `type` of command `vim`, we were told its location.
+
+# The module system modifies your PATH
+The `module` command can be used to <i>load</i> or <i>unload</i> or <i>search</i> for available software modules.
