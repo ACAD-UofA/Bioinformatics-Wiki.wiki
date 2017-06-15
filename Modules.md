@@ -8,9 +8,7 @@ When you type a command in your `Terminal`, there is some software known as the 
 $ <b>echo $PATH</b>
 /usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin
 </pre>
-The above is a standard set of locations for <i>bin</i>ary files on Unix-like systems.
-
-You can user the `type` builtin to determine whether a command is a builtin, alias, function, or a standalone program.
+The above is a standard set of locations for <i>bin</i>ary files on Unix-like systems. The `type` builtin can be used to determine whether a command is a builtin, alias, function, or a standalone program.
 <pre>
 $ <b>type type</b>
 type is a shell builtin
