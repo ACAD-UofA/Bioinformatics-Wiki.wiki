@@ -1,7 +1,7 @@
 SSH is a protocol for logging into remote systems and is used exclusively for access to ACAD servers. If you are on a Mac, you already have SSH installed and can access it from a Terminal. For windows users, please install [[PuTTY|https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html]].
 
 # Logging in for the first time (from a Mac or Linux)
-Open a Terminal. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($). Using the `ssh` command, specify your university username and the hostname of the target server. See the example session below.
+Open a Terminal. You will see a prompt in the terminal, likely containing your username and workstation name, followed by a dollar symbol ($). Using the `ssh` command, specify your university username and the hostname of the target server. You will be prompted for your university password. See the example session below.
 
 	grg@IonTorrent:~$ ssh a1158147@acad2.rc.adelaide.edu.au
 	*****************************************************************************
@@ -47,10 +47,22 @@ Open a Terminal. You will see a prompt in the terminal, likely containing your u
 	Kickstarted on 2015-02-12
 	[a1158147@acad2 ~]$ 
 
+You can logout from the server at any time by typing `exit`. Alternatively, you can send the End Of File (EOF) character to the shell by typing `CTRL-d` (press 'd' while holding the control key).
 
+In documentation, it is common to represent prompts with a singular dollar symbol ($), omitting the username and hostname. When it is clear to do so, we will follow this same convention.
 
 
 # Setting up SSH keys
+Using SSH keys will allow you to login to a remote system without typing a password each time. On your workstation, open a terminal and type `ssh-keygen`. Just press `ENTER` at passphrase prompts, until the program completes. You have now created a pair of keys on your workstation. This pair of keys are linked to each other, and are known as public and private keys. You will retain the private key on your workstation and the public key will be copied into a specific directory on the server. Follow the directions below to copy the private key and place it in the correct location on the server.
 
+	grg@IonTorrent:~$ scp $HOME/.ssh/id_rsa.pub a1158147@acad2.rc.adelaide.edu.au:
+	...
+	grg@IonTorrent:~$ ssh a1158147@acad2.rc.adelaide.edu.au
+	...
+	[a1158147@acad2 ~]$ mkdir -p .ssh
+	[a1158147@acad2 ~]$ chmod 0700 .ssh
+	[a1158147@acad2 ~]$ cat id_rsa.pub >> .ssh/authorized_keys
+
+Now logout from the server.
 
 # Setting up your SSH config file
