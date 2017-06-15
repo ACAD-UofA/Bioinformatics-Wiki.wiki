@@ -42,7 +42,7 @@ prosecute any individuals that unlawfully access this system.
 *****************************************************************************
 
 
-a2158147@acad2.rc.adelaide.edu.au's password: **PASSWORD**
+a2158147@acad2.rc.adelaide.edu.au's password: <b>PASSWORD</b>
 
 Last login: Never logged on
 Kickstarted on 2015-02-12
