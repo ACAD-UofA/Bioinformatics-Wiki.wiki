@@ -99,15 +99,39 @@ Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we 
 $ <b>echo $MODULEPATH</b>
 /apps/modules/all:/usr/share/modulefiles/Linux:/usr/share/modulefiles/Core:/usr/share/lmod/lmod/modulefiles/Core
 $ <b>ls /apps/modules/all</b>
-AdapterRemoval  Autoconf   BEDOPS     Bison    BWA        CMake      ExaML          foss     gdsl         gnuplot  Java           libpng       M4         ncurses   Pango      PLINK   R          Szip        toolshed
-AdmixTools      Automake   BEDTools   BLAST    bwa-meth   cURL       expat          GATK     gettext      gompi    Kaiju          libreadline  MAFFT      netCDF    parallel   preseq  RAxML      tabix       treemix
-Anaconda2       Autotools  binutils   BLAST+   bwa-pssm   cutadapt   FastQC         GCC      GHC          GSL      libcerf        LibTIFF      mapDamage  numactl   PCRE       PROJ    SAMtools   taxator-tk  VCFtools
-Anaconda3       BCFtools   bioawk     Boost    bzip2      Doxygen    FASTX-Toolkit  GCCcore  ghostscript  HDF5     libevent       libtool      mash       OpenBLAS  Perl       Pysam   ScaLAPACK  Tcl         XZ
-angsd           bcl2fastq  Biopython  Bowtie   cairo      EasyBuild  FFTW           GDAL     GMAP-GSNAP   HTSlib   libgtextutils  libxml2      metafast   OpenMPI   picard     Python  seqtk      Tk          zlib
-ART             bedops     Bismark    Bowtie2  capnproto  EIGENSOFT  flex           GDB      GMP          hwloc    libjpeg-turbo  libxslt      NASM       paleomix  PileOMeth  QIIME   SQLite     tmux
+AdapterRemoval  BLAST      FastQC         HDF5           metafast   QIIME
+AdmixTools      BLAST+     FASTX-Toolkit  HTSlib         NASM       R
+Anaconda2       Boost      FFTW           hwloc          ncurses    RAxML
+Anaconda3       Bowtie     flex           Java           netCDF     SAMtools
+angsd           Bowtie2    foss           Kaiju          numactl    ScaLAPACK
+ART             BWA        GATK           libcerf        OpenBLAS   seqtk
+Autoconf        bwa-meth   GCC            libevent       OpenMPI    SQLite
+Automake        bwa-pssm   GCCcore        libgtextutils  paleomix   Szip
+Autotools       bzip2      GDAL           libjpeg-turbo  Pango      tabix
+BCFtools        cairo      GDB            libpng         parallel   taxator-tk
+bcl2fastq       capnproto  gdsl           libreadline    PCRE       Tcl
+bedops          CMake      gettext        LibTIFF        Perl       Tk
+BEDOPS          cURL       GHC            libtool        picard     tmux
+BEDTools        cutadapt   ghostscript    libxml2        PileOMeth  toolshed
+binutils        Doxygen    GMAP-GSNAP     libxslt        PLINK      treemix
+bioawk          EasyBuild  GMP            M4             preseq     VCFtools
+Biopython       EIGENSOFT  gnuplot        MAFFT          PROJ       XZ
+Bismark         ExaML      gompi          mapDamage      Pysam      zlib
+Bison           expat      GSL            mash           Python
 $ <b>ls /apps/modules/all/Python/</b>
 2.7.11-foss-2016a
 2.7.13-foss-2016b.lua
 </pre>
 
 # ACAD modules
+By modifying the `MODULEPATH`, we can tell lmod to search additional locations for module scripts.
+
+$ <b>ls /data/acad/apps/modules/all</b>
+AdapterRemoval  Boost      HTSlib  mapDamage        SAMtools
+ART             BWA        HUMAnN  paleomix-meta    SCons
+BCFtools        freetype   Kaiju   Python-packages  texlive
+BEDTools        grg-utils  LMAT    R-packages
+$ <b>ls /data/acad/apps/modules/all/LMAT</b>
+1.2.6-foss-2016b.lua
+$ <b>export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH</b>
+$ <b>module load LMAT/1.2.6-foss-2016b</b>
