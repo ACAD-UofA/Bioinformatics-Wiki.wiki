@@ -269,7 +269,7 @@ In order to provide an additional module, you must write a script and place it i
 Here is an example of a custom module, with the software (a git checkout) placed under `/data/acad/software/grg-utils`.
 
 <pre>
-$ <b>cat `pwd`/grg-utils/git.lua</b>
+$ <b>cat /data/acad/apps/modules/all/grg-utils/git.lua</b>
 help([[Utilities written by Graham. -grg]])
 whatis([[Misc bits and pieces, mostly python and some c.]])
 
@@ -285,4 +285,24 @@ local root = "/data/acad/apps/software/grg-utils"
 prepend_path("PATH", root)
 </pre>
 
-The script is written in the Lua programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by the Lmod. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Please see the [[Lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts.
+The script is written in the Lua programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by the Lmod. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Please see the [[Lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts. Using `module` commands, we can now inspect and load the grg-utils module.
+
+<pre>
+$ <b>echo $MODULEPATH</b>
+/data/acad/apps/modules/all:/apps/modules/all:/usr/share/modulefiles/Linux:/usr/share/modulefiles/Core:/usr/share/lmod/lmod/modulefiles/Core
+$ <b>module spider grg-utils</b>
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  grg-utils: grg-utils/git
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    This module can be loaded directly: module load grg-utils/git
+
+    Help:
+      Utilities written by Graham. -grg
+
+
+$ <b>module load grg-utils/git</b>
+$ <b>echo $PATH | cut -d: -f1</b>
+/data/acad/apps/software/grg-utils
+</pre>
