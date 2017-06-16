@@ -153,7 +153,36 @@ Building software from source typically requires a suite of programs, such as a 
 
 The libc also provides a linker, the _dynamic linker_, which enables executables to find library functions at run time in _dynamic libraries_ instead of requiring them to be included directly into the executable by the (static) linker. Most libraries are built in both dynamic and static forms, and can therefore be linked to an executable statically (included at compile time) or dynamically (finding the library is deferred until the program is executed). Dynamic linking reduces disk space by allowing many programs that are linked to the library to share the same library file, whereas statically linking requires each program to contain its own copy of the library functions. For this reason, dynamic linking is very common. Also note that an executable may be linked statically to one library and dynamically to another.
 
-The ACAD servers have a toolchain installed already, but additional toolchains are provided as modules. One reason for this is that different software can depend upon different toolchain versions. The recommended toolchain module on the ACAD servers is `foss/2016b`, and most other modules have been built using this toolchain for consistency. There is also a foss/2016a toolchain, however it has been found to produce executables that are unable to run on both ACAD1 and ACAD2 and should thus be avoided.
+The ACAD servers have a toolchain installed already, but additional toolchains are provided as modules. One reason for this is that different software can depend upon different toolchain versions. The recommended toolchain module on the ACAD servers is `foss/2016b`, and most other modules have been built using this toolchain for consistency. There is also a foss/2016a toolchain, however it has been found to produce executables that are unable to run on both ACAD1 and ACAD2 and should thus be avoided. Most modules have a _version_ that indicates the toolchain from which the software was built. Because of the problem with the foss/2016a toolchain, some programs that specify foss-2016a as their version will be unable to run on either ACAD1 or ACAD2. A symptom of this problem is seeing the error: `illegal instruction (core dumped)`.
 
-Most modules have a _version_ that indicates the toolchain from which the software was built. Because of the problem with the foss/2016a toolchain, some programs that specify foss-2016a as their version will be unable to run on either ACAD1 or ACAD2. A symptom of this problem is seeing the error: `illegal instruction (core dumped)`.
+The dynamic linker is called implicitly when a dynamically linked program is executed, and attempts to _resolve_ the location of dynamically linked libraries and the location of required functions within those libraries. We can trace which libraries are resolved by the dynamic linker using the `ldd` command.
 
+<pre>
+$ <b>module load SAMtools</b>
+$ <b>which samtools</b>
+/data/acad/apps/software/SAMtools/1.4.1-foss-2016b/bin/samtools
+$ <b>ldd `which samtools`</b>
+ldd `which samtools`
+        linux-vdso.so.1 =>  (0x00007fff54dff000)
+        libz.so.1 => /apps/software/zlib/1.2.8-foss-2016b/lib/libz.so.1 (0x00007f70c78da000)
+        libm.so.6 => /lib64/libm.so.6 (0x0000003fb0800000)
+        libbz2.so.1.0 => /apps/software/bzip2/1.0.6-foss-2016b/lib/libbz2.so.1.0 (0x00007f70c78b8000)
+        liblzma.so.5 => /apps/software/XZ/5.2.2-foss-2016b/lib/liblzma.so.5 (0x00007f70c7892000)
+        libcurl.so.4 => /apps/software/cURL/7.49.1-foss-2016b/lib/libcurl.so.4 (0x00007f70c782c000)
+        libcrypto.so.10 => /usr/lib64/libcrypto.so.10 (0x000000312bc00000)
+        libncursesw.so.6 => /apps/software/ncurses/6.0-foss-2016b/lib/libncursesw.so.6 (0x00007f70c77c0000)
+        libpthread.so.0 => /lib64/libpthread.so.0 (0x0000003fb0000000)
+        libc.so.6 => /lib64/libc.so.6 (0x0000003fafc00000)
+        librt.so.1 => /lib64/librt.so.1 (0x0000003e02200000)
+        libssl.so.10 => /usr/lib64/libssl.so.10 (0x0000003e2b600000)
+        libdl.so.2 => /lib64/libdl.so.2 (0x0000003faf800000)
+        /lib64/ld-linux-x86-64.so.2 (0x0000003faf400000)
+        libgssapi_krb5.so.2 => /lib64/libgssapi_krb5.so.2 (0x0000003e2ba00000)
+        libkrb5.so.3 => /lib64/libkrb5.so.3 (0x0000003e2be00000)
+        libcom_err.so.2 => /lib64/libcom_err.so.2 (0x000000312ac00000)
+        libk5crypto.so.3 => /lib64/libk5crypto.so.3 (0x0000003e2c200000)
+        libkrb5support.so.0 => /lib64/libkrb5support.so.0 (0x0000003e2c600000)
+        libkeyutils.so.1 => /lib64/libkeyutils.so.1 (0x0000003fb6400000)
+        libresolv.so.2 => /lib64/libresolv.so.2 (0x0000003fb1c00000)
+        libselinux.so.1 => /lib64/libselinux.so.1 (0x0000003e2a200000)
+</pre>
