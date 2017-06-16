@@ -285,7 +285,7 @@ local root = "/data/acad/apps/software/grg-utils"
 prepend_path("PATH", root)
 </pre>
 
-The script is written in the Lua programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by the Lmod. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Please see the [[Lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts. Using `module` commands, we can now inspect and load the grg-utils module.
+This module has name `grg-utils`, from the directory in which the script is located, and has version `git`, from the filename. This script has a `.lua` extension, hence it is written in the `Lua` programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by Lmod. Scripts without an extension are instead written in `TCL`. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Using `module` commands, we can now inspect and load the grg-utils module.
 
 <pre>
 $ <b>echo $MODULEPATH</b>
@@ -305,4 +305,17 @@ $ <b>module spider grg-utils</b>
 $ <b>module load grg-utils/git</b>
 $ <b>echo $PATH | cut -d: -f1</b>
 /data/acad/apps/software/grg-utils
+</pre>
+
+Please see the [[Lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts, and other scripts in your `MODULEPATH` for more examples.
+
+# Using EasyBuild
+Manually building and then writing module a file for a program is not always necessary. Most of the modules on ACAD servers have been automatically downloaded and built using `EasyBuild`, which also generates a Lua module script. See the [[EasyBuild documentation|https://easybuild.readthedocs.io/en/latest/]] for details and `/data/acad/apps/eb` for example easybuild scripts. The general process is as follows.
+
+<pre>
+$ <b>module purge</b>
+$ <b>module load foss/2016b EasyBuild</b>
+$ <b>vim foo.eb # write the easybuild script</b>
+$ <b>eb --prefix=/data/acad/apps foo.eb</b>
+...
 </pre>
