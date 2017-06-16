@@ -255,9 +255,34 @@ $ <b>ldd `which samtools`</b>
         libfreebl3.so => /lib64/libfreebl3.so (0x0000003fb2800000)
 </pre>
 
-Some of the libraries cannot be resolved. Note also, that `libz.so.1` is now found in the builtin `/lib64` directory, instead of in `/apps/software/zlib/1.2.8-foss-2016b/lib/`. And if we try to run `samtools` now, it fails.
+Some of the libraries cannot be resolved. Note also, that `libz.so.1` is now found in the builtin `/lib64` directory, instead of in `/apps/software/zlib/1.2.8-foss-2016b/lib/`. If we try to run `samtools` now, it fails.
 
 <pre>
 $ <b>samtools</b>
 samtools: error while loading shared libraries: libbz2.so.1.0: cannot open shared object file: No such file or directory
 </pre>
+
+
+# Providing a custom module
+In order to provide an additional module, you must write a script and place it in one of the directories specified in the `MODULEPATH`. The filesystem mounted at `/data/acad` is accessible from both ACAD1 and ACAD2, and is writeable for all ACAD users. It is recommended that new module scripts be placed in `/data/acad/apps/modules/all` and that this be prepended to your `MODULEPATH`.
+
+Here is an example of a custom module, with the software (a git checkout) placed under `/data/acad/software/grg-utils`.
+
+<pre>
+$ <b>cat `pwd`/grg-utils/git.lua</b>
+help([[Utilities written by Graham. -grg]])
+whatis([[Misc bits and pieces, mostly python and some c.]])
+
+if not isloaded("Python/2.7.13-foss-2016b") then
+        load("Python/2.7.13-foss-2016b")
+end
+
+if not isloaded("Python-packages/Python-2.7.13-foss-2016b") then
+        load("Python-packages/Python-2.7.13-foss-2016b")
+end
+
+local root = "/data/acad/apps/software/grg-utils"
+prepend_path("PATH", root)
+</pre>
+
+The script is written in the Lua programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by the Lmod. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Please see the [[Lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts.
