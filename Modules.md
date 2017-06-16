@@ -146,3 +146,12 @@ $ <b>module load LMAT/1.2.6-foss-2016b</b>
 </pre>
 
 You can save your changes to the `MODULEPATH` by adding the export line to the file `$HOME/.bash_profile`, a script that is run by your shell when you logon.
+
+
+# foss/2016b is a toolchain
+Building software from source typically requires a suite of programs, such as a compiler, linker and libc. This suite of programs is often referred to as a _toolchain_. The compiler turns a human readable _source code_ file into machine readable _object_ files and the linker _links_ the object files, together with any addition libraries of functions, into an _executable_ which can be run (_executed_) from the command line. The C library (libc) is a standardised collection of useful functions that may be used by programs and can be included directly into an executable by the linker. Most software on Linux is either written in the [[C programming language|https://en.wikipedia.org/wiki/C_(programming_language)]] or uses components that are written in C (e.g. Python and R are both implemented in C), and thus depend upon libc. 
+
+The libc also provides a linker, the _dynamic linker_, which enables executables to find library functions at run time in _dynamic libraries_ instead of requiring them to be included directly into the executable by the (static) linker. Most libraries are built in both dynamic and static forms, and can therefore be linked to an executable statically (included at compile time) or dynamically (finding the library is deferred until the program is executed). Dynamic linking reduces disk space by allowing many programs that are linked to the library to share the same library file, whereas statically linking requires each program to contain its own copy of the library functions. For this reason, dynamic linking is very common. Also note that an executable may be linked statically to one library and dynamically to another.
+
+The ACAD servers have a toolchain installed already, but additional toolchains are provided as modules. One reason for this is that different software can depend upon different toolchain versions. The recommended toolchain module on the ACAD servers is `foss/2016b`, and most other modules have been built using this toolchain for consistency. There is also a foss/2016a toolchain, however it has been found to produce executables that are unable to run on both ACAD1 and ACAD2 and should thus be avoided.
+
