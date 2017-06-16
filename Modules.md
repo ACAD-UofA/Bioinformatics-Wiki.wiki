@@ -326,7 +326,7 @@ R allows local package installation into a user's home directory. I provide the 
 <pre>
 $ <b>module load R-packages</b>
 $ <b>echo $R_LIBS_USER</b>
-R_LIBS_USER=/data/acad/apps/software/R-packages/R-3.3.1-foss-2016b/lib
+/data/acad/apps/software/R-packages/R-3.3.1-foss-2016b/lib
 $ <b>R</b>
 ...
 > <b>install.packages('foo')</b>
