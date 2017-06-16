@@ -310,12 +310,12 @@ $ <b>echo $PATH | cut -d: -f1</b>
 Please see the [[Lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts, and other scripts in your `MODULEPATH` for more examples.
 
 # Using EasyBuild
-Manually building and then writing module a file for a program is not always necessary. Most of the modules on ACAD servers have been automatically downloaded and built using `EasyBuild`, which also generates a Lua module script. See the [[EasyBuild documentation|https://easybuild.readthedocs.io/en/latest/]] for details and `/data/acad/apps/eb` for example easybuild scripts. The general process is as follows.
+Manually building and then writing a module file for a program is not always necessary. Most of the modules on ACAD servers have been automatically downloaded and built using `EasyBuild`, which also generates a Lua module script. See the [[EasyBuild documentation|https://easybuild.readthedocs.io/en/latest/]] for details and `/data/acad/apps/eb` for example easybuild scripts. The general process is as follows.
 
 <pre>
 $ <b>module purge</b>
 $ <b>module load foss/2016b EasyBuild</b>
-$ <b>vim foo.eb # write the easybuild script</b>
+$ <b>vim foo.eb</b> <i># write the easybuild script</i>
 $ <b>eb --prefix=/data/acad/apps foo.eb</b>
 ...
 </pre>
