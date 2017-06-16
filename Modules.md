@@ -285,7 +285,7 @@ local root = "/data/acad/apps/software/grg-utils"
 prepend_path("PATH", root)
 </pre>
 
-This module has name `grg-utils`, from the directory in which the script is located, and has version `git`, from the filename. This script has a `.lua` extension, hence it is written in the `Lua` programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by lmod. Scripts without an extension are instead written in `TCL`. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Using `module` commands, we can now inspect and load the grg-utils module.
+This module has name `grg-utils`, from the directory in which the script is located, and has version `git`, from the filename. This script has a `.lua` extension, hence it is written in the `Lua` programming language, and uses functions such as `isloaded()` and `prepend_path()` that are provided by lmod. Lmod supports module scripts without an extension, which it assumes are written in `TCL`. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Using `module` commands, we can now inspect and load the grg-utils module.
 
 <pre>
 $ <b>echo $MODULEPATH</b>
