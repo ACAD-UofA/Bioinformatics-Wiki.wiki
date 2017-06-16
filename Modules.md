@@ -307,10 +307,10 @@ $ <b>echo $PATH | cut -d: -f1</b>
 /data/acad/apps/software/grg-utils
 </pre>
 
-Please see the [[lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts, and other scripts in your `MODULEPATH` for more examples.
+Please see the [[lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts, and see other scripts in your `MODULEPATH` for more examples.
 
 # Using EasyBuild
-Manually building and then writing a module file for a program is not always necessary. Most of the modules on ACAD servers have been automatically downloaded and built using `EasyBuild`, which also generates a Lua module script. See the [[EasyBuild documentation|https://easybuild.readthedocs.io/en/latest/]] for details and `/data/acad/apps/eb` for example easybuild scripts. The general process is as follows.
+Manually building and then writing a module file for a program is not always necessary. Most of the modules on ACAD servers have been automatically downloaded and built using `EasyBuild`, which also generates a Lua module script. See the [[EasyBuild documentation|https://easybuild.readthedocs.io/en/latest/]] for details and see `/data/acad/apps/eb` for example easybuild scripts. The general process is as follows.
 
 <pre>
 $ <b>module purge</b>
