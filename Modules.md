@@ -43,7 +43,7 @@ $ <b>module list</b>
 </pre>
 
 # How commands are executed
-When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. If the command exists in multiple places, the first one takes precedence (builtin,alias,function,order in PATH) and if no corresponding command is found, an error is reported.
+When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. If the command exists in multiple places, the first one takes precedence (builtin,alias,function,order in `PATH`) and if no corresponding command is found, an error is reported.
 
 `PATH` is a special _environment variable_ containing a colon separated list of directories. You can look at the value of an environment variable using the `echo` builtin. Note that when referencing an environment variable, the variable has a dollar symbol prefix (the prefix is not used when _setting_ an environment variable).
 <pre>
@@ -97,14 +97,14 @@ $ <b>file /usr/share/lmod/lmod/libexec/lmod</b>
 /usr/share/lmod/lmod/libexec/lmod: a /usr/bin/lua script text executable
 </pre>
 
-The `module` command is a shell function. The shell is a fully [[turing-complete|https://en.wikipedia.org/wiki/Turing_completeness]] programming language, and as such functions can be written in this language. `type` shows us the function definition. This function evaluates whatever is in the `LMOD_CMD` environment variable and passes it the 'bash' parameter and also any additional parameters given to the module command (`$@`). `file` shows the type of file for the `lmod` executable. Lmod is written in the Lua programming language.
+The `module` command is a shell function. The shell is a fully fledged programming language, which provides the ability to write functions. `type` shows us the function definition too. This function evaluates whatever is in the `LMOD_CMD` environment variable and passes it the 'bash' parameter and also any additional parameters given to the module command (`$@`). `file` shows the type of file for the `lmod` executable. Lmod is written in the Lua programming language.
 
 This appears to be a very awkward and opaque design for calling a program. Please do not follow its example when implementing your own programs.
 
 
 # Location of modules
 
-Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we find that lmod looks for modules in directories listed in the `MODULEPATH` environment variable. Actually, when we load a module, lmod looks in the MODULEPATH directories for a script (written in either the [[TCL|https://www.tcl.tk/]] or [[Lua|https://www.lua.org/]] programming languages) with the corresponding name, and then runs that script. The module script for the software is responsible for modifying `PATH` and other environment variables, and may load additional modules which are dependencies. So the software might really be installed anywhere, as long as the module script for that software modifies the `PATH` accordingly.
+Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we find that lmod looks for modules in directories listed in the `MODULEPATH` environment variable. Actually, when we load a module, lmod looks in the `MODULEPATH` directories for a script (written in either the [[TCL|https://www.tcl.tk/]] or [[Lua|https://www.lua.org/]] programming languages) with the corresponding name, and then runs that script. The module script for the software is responsible for modifying `PATH` and other environment variables, and may load additional modules which are dependencies. So the software might really be installed anywhere, as long as the module script for that software modifies the `PATH` accordingly.
 
 <pre>
 $ <b>echo $MODULEPATH</b>
@@ -285,7 +285,7 @@ local root = "/data/acad/apps/software/grg-utils"
 prepend_path("PATH", root)
 </pre>
 
-This module has name `grg-utils`, from the directory in which the script is located, and has version `git`, from the filename. This script has a `.lua` extension, hence it is written in the `Lua` programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by Lmod. Scripts without an extension are instead written in `TCL`. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Using `module` commands, we can now inspect and load the grg-utils module.
+This module has name `grg-utils`, from the directory in which the script is located, and has version `git`, from the filename. This script has a `.lua` extension, hence it is written in the `Lua` programming language, and uses functions such as `isloaded` and `prepend_path` that are provided by lmod. Scripts without an extension are instead written in `TCL`. Most of the programs provided by grg-utils are written in Python and thus this module script loads a specific Python module that is known to work with these programs. Using `module` commands, we can now inspect and load the grg-utils module.
 
 <pre>
 $ <b>echo $MODULEPATH</b>
@@ -307,7 +307,7 @@ $ <b>echo $PATH | cut -d: -f1</b>
 /data/acad/apps/software/grg-utils
 </pre>
 
-Please see the [[Lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts, and other scripts in your `MODULEPATH` for more examples.
+Please see the [[lmod documentation|https://lmod.readthedocs.io/en/latest/]] for more details about writing module scripts, and other scripts in your `MODULEPATH` for more examples.
 
 # Using EasyBuild
 Manually building and then writing a module file for a program is not always necessary. Most of the modules on ACAD servers have been automatically downloaded and built using `EasyBuild`, which also generates a Lua module script. See the [[EasyBuild documentation|https://easybuild.readthedocs.io/en/latest/]] for details and `/data/acad/apps/eb` for example easybuild scripts. The general process is as follows.
