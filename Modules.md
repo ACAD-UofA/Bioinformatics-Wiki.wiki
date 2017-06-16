@@ -155,8 +155,6 @@ You can save your changes to the `MODULEPATH` by adding the export line to the f
 # foss/2016b is a toolchain
 Building software from source typically requires a suite of programs, such as a compiler, linker and libc. This suite of programs is often referred to as a _toolchain_. The compiler turns a human readable _source_ file into a machine readable _object_ file and the linker _links_ one or more object files, together with any libraries of functions, into an _executable_ which can be run (_executed_) from the command line. The C library (libc) is a standardised collection of useful functions that may be used by programs and can be included directly into an executable by the linker. Most software on Linux is either written in the [[C programming language|https://en.wikipedia.org/wiki/C_(programming_language)]] or uses components that are written in C (e.g. Python and R are both implemented in C), and thus depend upon libc. 
 
-The libc also provides a linker, the _dynamic linker_, which enables executables to find library functions at run time in _dynamic libraries_ instead of requiring them to be included directly into the executable by the (static) linker. Most libraries are built in both dynamic and static forms, and can therefore be linked to an executable statically (included at compile time) or dynamically (finding the library is deferred until the program is executed). Dynamic linking reduces disk space by allowing many programs that are linked to the library to share the same library file, whereas statically linking requires each program to contain its own copy of the library functions. For this reason, dynamic linking is very common. Also note that an executable may be linked statically to one library and dynamically to another.
-
 The ACAD servers have a toolchain installed already, but additional toolchains are provided as modules. One reason for this is that different software can depend upon different toolchain versions. The recommended toolchain module on the ACAD servers is `foss/2016b`, and most other modules have been built using this toolchain for consistency. There is also a foss/2016a toolchain, however it has been found to produce executables that are unable to run on both ACAD1 and ACAD2 and should thus be avoided. Most modules have a _version_ that indicates the toolchain from which the software was built. Because of the problem with the foss/2016a toolchain, some programs that specify foss-2016a as their version will be unable to run on either ACAD1 or ACAD2. A symptom of this problem is seeing the error: `illegal instruction (core dumped)`.
 
 <pre>
@@ -165,6 +163,10 @@ The ACAD servers have a toolchain installed already, but additional toolchains a
 [a1158147@acad1 ~]$ <b>R</b>
 Illegal instruction (core dumped)
 </pre>
+
+
+# The dynamic linker
+The libc also provides a linker, the _dynamic linker_, which enables executables to find library functions at run time in _dynamic libraries_ instead of requiring them to be included directly into the executable by the (static) linker. Most libraries are built in both dynamic and static forms, and can therefore be linked to an executable statically (included at compile time) or dynamically (finding the library is deferred until the program is executed). Dynamic linking reduces disk space by allowing many programs that are linked to the library to share the same library file, whereas statically linking requires each program to contain its own copy of the library functions. For this reason, dynamic linking is very common. Also note that an executable may be linked statically to one library and dynamically to another.
 
 The dynamic linker, `ld.so`, is called implicitly when a dynamically linked program is executed, and attempts to _resolve_ the location of dynamically linked libraries and the location of required functions within those libraries. See the `ld.so` manual page for more details. We can trace which libraries are resolved by the dynamic linker using the `ldd` command.
 
@@ -208,4 +210,54 @@ $ <b>echo $LD_LIBRARY_PATH</b>
 /data/acad/apps/software/SAMtools/1.4.1-foss-2016b/lib:/apps/software/ncurses/6.0-foss-2016b/lib:/data/acad/apps/software/HTSlib/1.4.1-foss-2016b/lib:/apps/software/cURL/7.49.1-foss-2016b/lib:/apps/software/XZ/5.2.2-foss-2016b/lib:/apps/software/bzip2/1.0.6-foss-2016b/lib:/apps/software/zlib/1.2.8-foss-2016b/lib:/apps/software/ScaLAPACK/2.0.2-gompi-2016b-OpenBLAS-0.2.18-LAPACK-3.6.1/lib:/apps/software/FFTW/3.3.4-gompi-2016b/lib:/apps/software/OpenBLAS/0.2.18-GCC-5.4.0-2.26-LAPACK-3.6.1/lib:/apps/software/OpenMPI/1.10.3-GCC-5.4.0-2.26/lib:/apps/software/hwloc/1.11.3-GCC-5.4.0-2.26/lib:/apps/software/numactl/2.0.11-GCC-5.4.0-2.26/lib:/apps/software/binutils/2.26-GCCcore-5.4.0/lib:/apps/software/GCCcore/5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0:/apps/software/GCCcore/5.4.0/lib64:/apps/software/GCCcore/5.4.0/lib
 </pre>
 
-Comparing the `LD_LIBRARY_PATH` above, with the `ldd` output for `samtools`, we can see that libz.so.1 and libncursesw.so.6 are found outside the default `/lib64` directory and have been resolved using entries from the `LD_LIBRARY_PATH`.
+Comparing the `LD_LIBRARY_PATH` above, with the `ldd` output for `samtools`, we can see that some libraries are found outside the default `/lib64` directory, presumably having been resolved using entries from the `LD_LIBRARY_PATH`. Lets modify the LD_LIBRARY_PATH and see what happens.
+
+<pre>
+$ <b>export LD_LIBRARY_PATH=</b>
+$ <b>echo $LD_LIBRARY_PATH</b>
+
+$ <b>ldd `which samtools`</b>
+        linux-vdso.so.1 =>  (0x00007fffbe7ff000)
+        libz.so.1 => /lib64/libz.so.1 (0x0000003f51c00000)
+        libm.so.6 => /lib64/libm.so.6 (0x0000003fb0800000)
+        libbz2.so.1.0 => not found
+        liblzma.so.5 => not found
+        libcurl.so.4 => /usr/lib64/libcurl.so.4 (0x0000003e28a00000)
+        libcrypto.so.10 => /usr/lib64/libcrypto.so.10 (0x000000312bc00000)
+        libncursesw.so.6 => not found
+        libpthread.so.0 => /lib64/libpthread.so.0 (0x0000003fb0000000)
+        libc.so.6 => /lib64/libc.so.6 (0x0000003fafc00000)
+        libidn.so.11 => /lib64/libidn.so.11 (0x0000003fb7400000)
+        libldap-2.4.so.2 => /lib64/libldap-2.4.so.2 (0x00000034d3000000)
+        librt.so.1 => /lib64/librt.so.1 (0x0000003e02200000)
+        libgssapi_krb5.so.2 => /lib64/libgssapi_krb5.so.2 (0x0000003e2ba00000)
+        libkrb5.so.3 => /lib64/libkrb5.so.3 (0x0000003e2be00000)
+        libk5crypto.so.3 => /lib64/libk5crypto.so.3 (0x0000003e2c200000)
+        libcom_err.so.2 => /lib64/libcom_err.so.2 (0x000000312ac00000)
+        libssl3.so => /usr/lib64/libssl3.so (0x00000034d2400000)
+        libsmime3.so => /usr/lib64/libsmime3.so (0x0000003e74400000)
+        libnss3.so => /usr/lib64/libnss3.so (0x0000003e73800000)
+        libnssutil3.so => /usr/lib64/libnssutil3.so (0x0000003e73c00000)
+        libplds4.so => /lib64/libplds4.so (0x0000003e73000000)
+        libplc4.so => /lib64/libplc4.so (0x0000003e73400000)
+        libnspr4.so => /lib64/libnspr4.so (0x0000003e74000000)
+        libdl.so.2 => /lib64/libdl.so.2 (0x0000003faf800000)
+        libssh2.so.1 => /usr/lib64/libssh2.so.1 (0x0000003e28e00000)
+        /lib64/ld-linux-x86-64.so.2 (0x0000003faf400000)
+        liblber-2.4.so.2 => /lib64/liblber-2.4.so.2 (0x00000034d2800000)
+        libresolv.so.2 => /lib64/libresolv.so.2 (0x0000003fb1c00000)
+        libsasl2.so.2 => /usr/lib64/libsasl2.so.2 (0x0000003fb4c00000)
+        libkrb5support.so.0 => /lib64/libkrb5support.so.0 (0x0000003e2c600000)
+        libkeyutils.so.1 => /lib64/libkeyutils.so.1 (0x0000003fb6400000)
+        libssl.so.10 => /usr/lib64/libssl.so.10 (0x0000003e2b600000)
+        libcrypt.so.1 => /lib64/libcrypt.so.1 (0x0000003fb3400000)
+        libselinux.so.1 => /lib64/libselinux.so.1 (0x0000003e2a200000)
+        libfreebl3.so => /lib64/libfreebl3.so (0x0000003fb2800000)
+</pre>
+
+Some of the libraries cannot be resolved. Note also, that `libz.so.1` is now found in the builtin `/lib64` directory, instead of in `/apps/software/zlib/1.2.8-foss-2016b/lib/`. And if we try to run `samtools` now, it fails.
+
+<pre>
+$ <b>samtools</b>
+samtools: error while loading shared libraries: libbz2.so.1.0: cannot open shared object file: No such file or directory
+</pre>
