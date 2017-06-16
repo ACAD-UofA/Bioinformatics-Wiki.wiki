@@ -79,7 +79,7 @@ Host acad2
   ServerAliveInterval 60
 </pre>
 
-You may add additional entries for other hosts. The `ServerAliveInterval` directive maintains the ssh connection by sending a _keep alive_ signal every 60 seconds, that will prevent your connection from timing out due to lack of activity. See the `ssh_config` manual page for more options. Now you can logon like so:
+You may add additional entries for other hosts. The `ServerAliveInterval` directive maintains the ssh connection by sending a _keep alive_ signal every 60 seconds, that will prevent your connection from timing out due to lack of activity. See the `ssh_config` manual page for more options (type `man ssh_config` in your Terminal). Now you can logon like so:
 
 <pre>
 $ <b>ssh acad2</b>
