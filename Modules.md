@@ -33,6 +33,10 @@ Unload the Python module
 <pre>
 $ <b>module unload Python</b>
 </pre>
+Unload all modules
+<pre>
+$ <b>module purge</b>
+</pre>
 List currently loaded modules
 <pre>
 $ <b>module list</b>
@@ -155,14 +159,20 @@ The libc also provides a linker, the _dynamic linker_, which enables executables
 
 The ACAD servers have a toolchain installed already, but additional toolchains are provided as modules. One reason for this is that different software can depend upon different toolchain versions. The recommended toolchain module on the ACAD servers is `foss/2016b`, and most other modules have been built using this toolchain for consistency. There is also a foss/2016a toolchain, however it has been found to produce executables that are unable to run on both ACAD1 and ACAD2 and should thus be avoided. Most modules have a _version_ that indicates the toolchain from which the software was built. Because of the problem with the foss/2016a toolchain, some programs that specify foss-2016a as their version will be unable to run on either ACAD1 or ACAD2. A symptom of this problem is seeing the error: `illegal instruction (core dumped)`.
 
-The dynamic linker is called implicitly when a dynamically linked program is executed, and attempts to _resolve_ the location of dynamically linked libraries and the location of required functions within those libraries. We can trace which libraries are resolved by the dynamic linker using the `ldd` command.
+<pre>
+[a1158147@acad1 ~]$ <b>module purge</b>
+[a1158147@acad1 ~]$ <b>module load R/3.3.1-foss-2016a</b>
+[a1158147@acad1 ~]$ <b>R</b>
+Illegal instruction (core dumped)
+</pre>
+
+The dynamic linker, `ld.so`, is called implicitly when a dynamically linked program is executed, and attempts to _resolve_ the location of dynamically linked libraries and the location of required functions within those libraries. See the `ld.so` manual page for more details. We can trace which libraries are resolved by the dynamic linker using the `ldd` command.
 
 <pre>
 $ <b>module load SAMtools</b>
 $ <b>which samtools</b>
 /data/acad/apps/software/SAMtools/1.4.1-foss-2016b/bin/samtools
 $ <b>ldd `which samtools`</b>
-ldd `which samtools`
         linux-vdso.so.1 =>  (0x00007fff54dff000)
         libz.so.1 => /apps/software/zlib/1.2.8-foss-2016b/lib/libz.so.1 (0x00007f70c78da000)
         libm.so.6 => /lib64/libm.so.6 (0x0000003fb0800000)
@@ -186,3 +196,16 @@ ldd `which samtools`
         libresolv.so.2 => /lib64/libresolv.so.2 (0x0000003fb1c00000)
         libselinux.so.1 => /lib64/libselinux.so.1 (0x0000003e2a200000)
 </pre>
+
+We can see that `samtools` is dynamically linked to a range of libraries. Actually, many of these are indirect - one library can be linked other libraries, and `ldd` shows all dependencies. The dynamic linker, `ld.so`, has a list of directories that it searches in order to resolve libraries. The dynamic linker first tries directories built in to the executable when it was built (known as the _rpath_), then it tries directories specified in the environment variable `LD_LIBRARY_PATH` (colon separated entries, like `PATH`), then directories that are configured from `ldconfig` (usually via a configuration file `/etc/ld.so.conf`) and finally the dynamic linker searches built in paths such as `/lib64`. Many libraries are provided as modules, and these modules modify the `LD_LIBRARY_PATH` in order for the dynamic linker to resolve the libraries when a dependent program is run.
+
+<pre>
+$ <b>module purge</b>
+$ <b>echo $LD_LIBRARY_PATH</b>
+
+$ <b>module load SAMtools</b>
+$ <b>echo $LD_LIBRARY_PATH</b>
+/data/acad/apps/software/SAMtools/1.4.1-foss-2016b/lib:/apps/software/ncurses/6.0-foss-2016b/lib:/data/acad/apps/software/HTSlib/1.4.1-foss-2016b/lib:/apps/software/cURL/7.49.1-foss-2016b/lib:/apps/software/XZ/5.2.2-foss-2016b/lib:/apps/software/bzip2/1.0.6-foss-2016b/lib:/apps/software/zlib/1.2.8-foss-2016b/lib:/apps/software/ScaLAPACK/2.0.2-gompi-2016b-OpenBLAS-0.2.18-LAPACK-3.6.1/lib:/apps/software/FFTW/3.3.4-gompi-2016b/lib:/apps/software/OpenBLAS/0.2.18-GCC-5.4.0-2.26-LAPACK-3.6.1/lib:/apps/software/OpenMPI/1.10.3-GCC-5.4.0-2.26/lib:/apps/software/hwloc/1.11.3-GCC-5.4.0-2.26/lib:/apps/software/numactl/2.0.11-GCC-5.4.0-2.26/lib:/apps/software/binutils/2.26-GCCcore-5.4.0/lib:/apps/software/GCCcore/5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0:/apps/software/GCCcore/5.4.0/lib64:/apps/software/GCCcore/5.4.0/lib
+</pre>
+
+Comparing the `LD_LIBRARY_PATH` above, with the `ldd` output for `samtools`, we can see that libz.so.1 and libncursesw.so.6 are found outside the default `/lib64` directory and have been resolved using entries from the `LD_LIBRARY_PATH`.
