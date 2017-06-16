@@ -319,3 +319,26 @@ $ <b>vim foo.eb</b> <i># write the easybuild script</i>
 $ <b>eb --prefix=/data/acad/apps foo.eb</b>
 ...
 </pre>
+
+# Installing R packages
+R allows local package installation into a user's home directory. I provide the `R-packages` module for a shared location of additional R packages by modifying the `R_LIBS_USER` environment variable. E.g. to install package 'foo':
+
+<pre>
+$ <b>module load R-packages</b>
+$ <b>echo $R_LIBS_USER</b>
+R_LIBS_USER=/data/acad/apps/software/R-packages/R-3.3.1-foss-2016b/lib
+$ <b>R</b>
+...
+> <b>install.packages('foo')</b>
+</pre>
+
+# Installing Python packages
+
+There are many ways to install Python packages, including native package managers, `pip`, `conda`, `virtualenv`. I have provided the `Python-packages` module as a shared place for additional Python packages which can be installed by anyone. This package exports the `PYTHONUSERBASE` environment variable, which is used to specify _user_ python modules and has the advantage that new packages can be installed with pip. E.g. to install package `foo`:
+
+<pre>
+$ <b>module load Python-packages</b>
+$ <b>echo $PYTHONUSERBASE</b>
+/data/acad/apps/software/Python-packages/Python-2.7.13-foss-2016b
+$ <b>pip install --user foo</b>
+</pre>
