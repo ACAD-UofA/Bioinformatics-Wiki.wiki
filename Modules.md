@@ -1,4 +1,4 @@
-In order to provide users with access to a range of software, the ACAD servers provide a number of software _modules_ via [[lmod|http://lmod.readthedocs.io/en/latest/]]. Typically, the user will need to load a module or modules prior to running an analyses. Please read the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]] for the complete details on how the module system functions. Below is a basic introduction, including a more specific description on how modules are used on the ACAD servers.
+In order to provide users with access to a range of software, the ACAD servers provide a number of software _modules_ via [[lmod|http://lmod.readthedocs.io/en/latest/]]. Typically, the user will need to load a module or modules prior to running an analyses. Please read the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]] for the complete details on how the module system wprks. Below is a basic introduction, including a more specific description on how modules are used on the ACAD servers.
 
 
 # Quick start
@@ -17,19 +17,19 @@ List all available modules
 <pre>
 $ <b>module avail</b>
 </pre>
-Search for modules named 'python'
+Search for modules named 'python' (case insensitive)
 <pre>
 $ <b>module spider python</b>
 </pre>
-Load a python module
+Load a module named 'Python' (case sensitive)
 <pre>
 $ <b>module load Python</b>
 </pre>
-Load a specific version of the python module
+Load a specific version of the Python module
 <pre>
 $ <b>module load Python/2.7.13-foss-2016b</b>
 </pre>
-Unload the python module
+Unload the Python module
 <pre>
 $ <b>module unload Python</b>
 </pre>
@@ -41,7 +41,7 @@ $ <b>module list</b>
 # How commands are executed
 When you type a command in your `Terminal`, there is some software known as the _shell_ which interprets the command. The default shell on Mac and many Linux systems is `bash`, but other shells behave similarly. A command typed into the shell may refer to either a _shell builtin_ (such as `cd` and `echo`), a shell alias/function, or a standalone program (such as `vim` or `gzip`). The shell first compares your command with its list of builtins, if not found it then compares the command with aliases and functions, and if still not found it looks for standalone programs in your `PATH`. If the command exists in multiple places, the first one takes precedence (builtin,alias,function,order in PATH) and if no corresponding command is found, an error is reported.
 
-`PATH` is a special _environment variable_ containing a colon separated list of directories. You can look at the value of an environment variable using the `echo` builtin. Note that when referring to environment variables, the variable has a dollar symbol prefix.
+`PATH` is a special _environment variable_ containing a colon separated list of directories. You can look at the value of an environment variable using the `echo` builtin. Note that when referencing an environment variable, the variable has a dollar symbol prefix (the prefix is not used when _setting_ an environment variable).
 <pre>
 $ <b>echo $PATH</b>
 /usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin
@@ -58,7 +58,7 @@ $ <b>type fixworldpoverty</b>
 -bash: type: fixworldpoverty: not found
 </pre>
 
-Note that when we asked for the `type` of command `vim`, we were told its location. For the `ls` command, we're told its an alias and what the alias is. An alias is a simple translation of one command into another command, and in this case `ls` is an alias to `ls --color=auto`. In fact, `ls` is a standalone program and the alias gives it a default parameter without it having to be typed in full each time. We can find the location of `ls` in the PATH too, using the `which` command.
+Note that when we asked for the `type` of command `vim`, we were told its location. For the `ls` command, we were told it is an alias and what the alias is. An alias is a simple translation of one command into another command, and in this case `ls` is an alias to `ls --color=auto`. In fact, `ls` is a standalone program and the alias gives it a default parameter without it having to be typed in full each time. We can find the location of `ls` in the `PATH` too, using the `which` command.
 
 <pre>
 $ <b>which ls</b>
@@ -66,7 +66,7 @@ alias ls='ls --color=auto'
         /bin/ls
 </pre>
 
-# The module system modifies your PATH
+# The module system modifies your `PATH`
 The `module` command can be used to <i>load</i> or <i>unload</i> software. Loading software causes new directories to be prepended to your `PATH`.
 <pre>
 $ <b>echo $PATH</b>
@@ -95,10 +95,12 @@ $ <b>file /usr/share/lmod/lmod/libexec/lmod</b>
 
 The `module` command is a shell function. The shell is a fully [[turing-complete|https://en.wikipedia.org/wiki/Turing_completeness]] programming language, and as such functions can be written in this language. `type` shows us the function definition. This function evaluates whatever is in the `LMOD_CMD` environment variable and passes it the 'bash' parameter and also any additional parameters given to the module command (`$@`). `file` shows the type of file for the `lmod` executable. Lmod is written in the Lua programming language.
 
+This appears to be a very awkward and opaque design for calling a program. Please do not follow its example when implementing your own programs.
+
 
 # Location of modules
 
-Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we find that lmod looks for modules in directories listed in the `MODULEPATH` environment variable. Actually, when we load a module, lmod looks in the MODULEPATH directories for a script (written in either the TCL or Lua programming languages) with the corresponding name and then runs that script. The module script for the software is responsible for modifying PATH and other environment variables, and may load additional modules which are dependencies. So the software might really be installed anywhere, as long as the module script for that software modifies the `PATH` accordingly.
+Looking at the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]], we find that lmod looks for modules in directories listed in the `MODULEPATH` environment variable. Actually, when we load a module, lmod looks in the MODULEPATH directories for a script (written in either the [[TCL|https://www.tcl.tk/]] or [[Lua|https://www.lua.org/]] programming languages) with the corresponding name, and then runs that script. The module script for the software is responsible for modifying `PATH` and other environment variables, and may load additional modules which are dependencies. So the software might really be installed anywhere, as long as the module script for that software modifies the `PATH` accordingly.
 
 <pre>
 $ <b>echo $MODULEPATH</b>
