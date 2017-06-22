@@ -8,6 +8,8 @@ $ <b>bam_pipeline run --jar-root $JAR_ROOT makefile.yaml</b>
 
 <b>NOTE:</b> No other `module load` commands are required, as loading the `paleomix-meta` module will load all dependencies. <b>The instructions below are old</b> and may indicate the use of other modules, which may be disregarded. In addition, the old scripts may require modification to reflect migration of server modules circa April/May 2017. See [[Modules]].
 
+Paleomix has [[extensive documentation|http://paleomix.readthedocs.io/en/latest/bam_pipeline/index.html]]. Please read it!
+
 # NGS processing pipeline
 ###### SABRE for demultiplexing then paleomix for data processing – Julien Soubrier - 05.2016
 ###### Scripts are available at:
