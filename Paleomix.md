@@ -1,7 +1,7 @@
 # Quick start
 <pre>
 $ <b>export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH</b>
-$ <b>load paleomix-meta</b>
+$ <b>module load paleomix-meta</b>
 $ <b>bam_pipeline run --jar-root $JAR_ROOT makefile.yaml</b>
 ...
 </pre>
