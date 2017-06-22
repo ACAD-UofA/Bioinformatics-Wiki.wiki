@@ -84,3 +84,25 @@ You may add additional entries for other hosts. The `ServerAliveInterval 60` dir
 <pre>
 $ <b>ssh acad2</b>
 </pre>
+
+# Transferring files
+Files can be transferred to of from a server using the `scp` command. Because `scp` uses the `SSH` protocol for authentication, the configuration shown above for logging in also apply when using `scp`. All commands shown below are run from your workstation, not the server.
+
+Copy a single file from the current directory on your workstation to your home directory on the ACAD2 server.
+<pre>
+$ <b>scp testfile.txt acad2:</b>
+...
+testfile.txt                                  100%    0     0.0KB/s   00:00
+</pre>
+
+Copy a directory from your workstation to a specific location on the server, using absolute paths. Note the addition of the `-r` parameter is required to recursively copy directories.
+<pre>
+$ <b>scp -r /path/to/some/stuff acad2:/localscratch/mydir/</b>
+...
+</pre>
+
+Copy a directory from the server to the current directory on your workstation.
+<pre>
+$ <b> scp -r acad2:/localscratch/mydir/bison_plots .</b>
+...
+</pre>
