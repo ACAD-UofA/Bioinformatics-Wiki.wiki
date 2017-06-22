@@ -86,7 +86,7 @@ $ <b>ssh acad2</b>
 </pre>
 
 # Transferring files
-Files can be transferred to of from a server using the `scp` command. Because `scp` uses the `SSH` protocol for authentication, the configuration shown above for logging in also apply when using `scp`. All commands shown below are run from your workstation, not the server.
+Files can be transferred to or from a server using the `scp` command. Because `scp` uses the `SSH` protocol for authentication, the configuration shown above for logging in also applies when using `scp`. All commands shown below are run from your workstation, not the server.
 
 Copy a single file from the current directory on your workstation to your home directory on the ACAD2 server.
 <pre>
