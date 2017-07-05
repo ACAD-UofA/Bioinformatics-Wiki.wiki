@@ -343,6 +343,20 @@ $ <b>echo $PYTHONUSERBASE</b>
 $ <b>pip install --user foo</b>
 </pre>
 
+# Installing Perl packages
+
+A typical Perl package is distributed via [[CPAN|https://www.cpan.org/]] and can be installed via the `cpan` command. Packages can be installed locally using the `local::lib` package, with some modifications to environment variables. I have provided a `Perl-packages` module which provides a location for local packages to be shared between acad users and directs new packages to be installed in an appropriate location using `local::lib`. E.g. to install `BioPerl`:
+
+<pre>
+$ <b>module load Perl-packages</b>
+$ <b>perl -e 'print "@INC"'</b>
+/data/acad/apps/software/Perl-packages/Perl-5.24.0-foss-2016b/lib/perl5/5.24.0/x86_64-linux-thread-multi /data/acad/apps/software/Perl-packages/Perl-5.24.0-foss-2016b/lib/perl5/5.24.0 /data/acad/apps/software/Perl-packages/Perl-5.24.0-foss-2016b/lib/perl5/x86_64-linux-thread-multi /data/acad/apps/software/Perl-packages/Perl-5.24.0-foss-2016b/lib/perl5 /apps/software/Perl/5.24.0-foss-2016b/lib/perl5/site_perl/5.24.0/x86_64-linux-thread-multi /apps/software/Perl/5.24.0-foss-2016b/lib/perl5/site_perl/5.24.0 /apps/software/Perl/5.24.0-foss-2016b/lib/perl5/5.24.0/x86_64-linux-thread-multi /apps/software/Perl/5.24.0-foss-2016b/lib/perl5/5.24.0 .
+$ <b>cpan Bio::Perl</b>
+...
+$ <b>perl -e 'use Bio::Seq; print(Bio::Seq->new(-seq=>'aaaatg')->revcom->seq, "\n");'</b>
+catttt
+</pre>
+
 # Fixing permissions
 After you have installed a new module, Python, or R package, the new files will be owned by your user. They will be accessible by other `acad_users`, but only you will be able to modify/delete these files which may be problematic in the future. Please run `chmod g+w` on any new files, or use the following script to fix permissions for any files under `/data/acad/apps` (errors can be safely ignored).
 <pre>
