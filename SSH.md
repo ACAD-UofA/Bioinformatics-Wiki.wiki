@@ -58,16 +58,13 @@ In documentation, it is common to represent prompts with a singular dollar symbo
 Using SSH keys will allow you to login to a remote system without typing a password each time. On your workstation, open a `Terminal` and type `ssh-keygen`. Just press `ENTER` at passphrase prompts, until the program completes. You have now created a pair of keys on your workstation. This pair of keys are linked to each other, and are known as public and private keys. You will retain the private key on your workstation and the public key will be copied into a specific directory on the server. Follow the directions below to copy the private key and place it in the correct location on the server.
 
 <pre>
-grg@IonTorrent:~$ <b>scp $HOME/.ssh/id_rsa.pub a1158147@acad2.rc.adelaide.edu.au:</b>
+grg@IonTorrent:~$ <b>ssh-copy-id a1158147@acad2.rc.adelaide.edu.au</b>
 ...
-grg@IonTorrent:~$ <b>ssh a1158147@acad2.rc.adelaide.edu.au</b>
-...
-[a1158147@acad2 ~]$ <b>mkdir -p $HOME/.ssh</b>
-[a1158147@acad2 ~]$ <b>chmod 0700 $HOME/.ssh</b>
-[a1158147@acad2 ~]$ <b>cat id_rsa.pub >> $HOME/.ssh/authorized_keys</b>
 </pre>
 
-Now logout from the server and attempt to login again. You should not receive a password prompt. Please do not share your private key, as anyone with this file will be able to logon to the server as your user. To enjoy the same effect when loging on to each server, you need not create a new key pair, just copy your public key to the `.ssh` directory on the relevant server.
+Now attempt to login again. You should not receive a password prompt. Please do not share your private key, as anyone with this file will be able to logon to the server as your user. To enjoy the same effect when loging on to each server, you need not create a new key pair, just copy your public key to the `.ssh` directory on the relevant server.
+
+<b>Troubleshooting:</b> A common problem with loggin in using ssh keys relates to the permissions on the various files. In particular, the `.ssh` directories (on both server and workstation) should be only accessible by your user (run `chmod 0700 $HOME/.ssh` to correct this). Likewise, the `id_rsa` file on your workstation, and the `authorized_keys` file on the server should only be accessible by your user (run `chmod 0600 $HOME/.ssh/authorized_keys` on the server and `chmod 0600 $HOME/.ssh/id_rsa` on your workstation).
 
 # Setting up your SSH config file
 So now you can logon without a password, but you still need to remember the hostname and type in your tediously long username. These are newbie problems and we don't have to stand for that! On your workstation, you will need to edit the ssh config file for your user. You can find the location of this file by opening a `Terminal` and typing `echo $HOME/.ssh/config`. Edit (or create) this file so that it contains the following (appropriately changed for your username and relevant server hostname):
