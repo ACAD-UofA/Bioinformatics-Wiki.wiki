@@ -358,7 +358,7 @@ catttt
 </pre>
 
 # Fixing permissions
-After you have installed a new module, Python, or R package, the new files will be owned by your user. They will be accessible by other `acad_users`, but only you will be able to modify/delete these files which may be problematic in the future. Please run `chmod g+w` on any new files, or use the following script to fix permissions for any files under `/data/acad/apps` (errors can be safely ignored).
+After you have installed a new module, Python package, Perl package, or R package, the new files will be owned by your user. They will be accessible by other `acad_users`, but only you will be able to modify/delete these files which may be problematic in the future. Please run `chmod g+w` on any new files, or use the following script to fix permissions for any files under `/data/acad/apps` (errors can be safely ignored).
 <pre>
 $ <b>sh /data/acad/apps/fix_perms.sh 2>/dev/null</b>
 </pre>
