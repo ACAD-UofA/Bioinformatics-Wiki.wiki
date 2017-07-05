@@ -345,7 +345,7 @@ $ <b>pip install --user foo</b>
 
 # Installing Perl packages
 
-A typical Perl package is distributed via [[CPAN|https://www.cpan.org/]] and can be installed via the `cpan` command. Packages can be installed locally using the `local::lib` package, with some modifications to environment variables. I have provided a `Perl-packages` module which provides a location for local packages to be shared between acad users and directs new packages to be installed in an appropriate location using `local::lib`. E.g. to install `BioPerl`:
+A typical Perl package is distributed via [[CPAN|https://www.cpan.org/]] and can be installed via the `cpan` command. Perl packages can be installed locally using the `local::lib` package, with some modifications to environment variables. I have provided a `Perl-packages` module which directs new packages to be installed in an appropriate location under `/data/acad/` by setting the relevant environment variables. These packages may be modified and/or added to by any acad users. E.g. to install `BioPerl`:
 
 <pre>
 $ <b>module load Perl-packages</b>
