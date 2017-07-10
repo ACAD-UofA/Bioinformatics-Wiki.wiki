@@ -340,7 +340,17 @@ There are many ways to install Python packages, including native package manager
 $ <b>module load Python-packages</b>
 $ <b>echo $PYTHONUSERBASE</b>
 /data/acad/apps/software/Python-packages/Python-2.7.13-foss-2016b
-$ <b>pip install --user foo</b>
+$ <b>pip install --user foo</b>pybedtools
+</pre>
+
+For python packages that are not distributed on pypi (and thus cannot be installed with pip), but instead provide instructions of the form (1) download or git clone, (2) 'python setup.py install':
+
+<pre>
+$ <b>module load Python-packages</b>
+$ <b> git clone <YOUR_GIT_REPO_HERE></b>
+$ <b> cd <YOUR_CLONED_GIT_DIRECTORY_HERE></b>
+$ <b>python setup.py install --prefix=$PYTHONUSERBASE</b>
+...
 </pre>
 
 # Installing Perl packages
