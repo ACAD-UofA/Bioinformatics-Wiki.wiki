@@ -343,12 +343,12 @@ $ <b>echo $PYTHONUSERBASE</b>
 $ <b>pip install --user foo</b>pybedtools
 </pre>
 
-This will only work for packages distributed via pypi (and thus can be installed with pip). If instead the package provides instructions of the form (1) download or git clone, (2) 'python setup.py install', it will need to be installed from the source distribution. E.g. for the comb-p python package:
+This will only work for packages distributed via pypi (and can thus be installed with pip). If instead the package provides instructions of the form (1) download, or `git clone`, (2) `python setup.py install`, then the package will need to be installed from the source distribution. E.g. for the comb-p python package:
 
 <pre>
 $ <b>module load Python-packages</b>
-$ <b> git clone https://github.com/brentp/combined-pvalues.git</b>
-$ <b> cd combined-pvalues</b>
+$ <b>git clone https://github.com/brentp/combined-pvalues.git</b>
+$ <b>cd combined-pvalues</b>
 $ <b>python setup.py install --prefix=$PYTHONUSERBASE</b>
 ...
 </pre>
