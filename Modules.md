@@ -9,7 +9,7 @@ Add the following to your ~/.bash_profile
 export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
 </pre>
 
-Delete module cache, which may be required the first time you update your `MODULEPATH`.
+Delete module cache, which may be required the first time you update your `MODULEPATH`, or if you require software that has been very recently installed.
 <pre>
 $ <b>rm -r $HOME/.lmod.d</b>
 </pre>
