@@ -4,7 +4,7 @@ In order to provide users with access to a range of software, the ACAD servers p
 # Quick start
 Avoid modules with <i>foss-2016a</i> in the name, instead favour modules with <i>foss-2016b</i>.
 
-Add the following to your ~/.bash_profile
+Add the following to your `$HOME/.bash_profile`; then logout and login again.
 <pre>
 export MODULEPATH=/data/acad/apps/modules/all:$MODULEPATH
 </pre>
