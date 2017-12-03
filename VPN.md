@@ -30,4 +30,4 @@ Failed to read from SSL socket: The transmitted packet is too large (EMSGSIZE).
 Failed to recv DPD request (1406)
 </pre>
 
-The failure messages on the last lines can be safely ignored. You may now use [[SSH]] as usual to login to servers on the University network, such as ACAD1, ACAD2, or the head node of the Phoenix cluster. The VPN session can be terminated by quitting `openconnect` - I.e. via `CTRL-C`.
+The failure messages on the last lines can be safely ignored. You may now use [[SSH]] as usual to login to servers on the University network, such as ACAD1, ACAD2, or the head node of the Phoenix cluster. The VPN session can be terminated by quitting `openconnect` - i.e. via `CTRL-C`.
