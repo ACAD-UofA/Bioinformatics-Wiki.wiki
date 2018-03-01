@@ -1,10 +1,9 @@
 Welcome to ACAD's Bioinformatics wiki!
 
-ACAD members have access to three servers:
+ACAD members have access to two servers:
 * acad1.rc.adelaide.edu.au (ACAD1 - metagenomics)
 * acad2.rc.adelaide.edu.au (ACAD2 - megafauna)
-* afw.rc.adelaide.edu.au (AFW)
 
-If you do not currently have an account on ACAD1 or ACAD2, and require one, please contact <yassine.souilmi@adelaide.edu.au> and <graham.gower@adelaide.edu.au>. The AFW server is currently shared between ACAD and the bioinformatics hub. If you are planning to use this system, please contact <jimmy.breen@adelaide.edu.au> in addition to Yassine and Graham.
+If you do not currently have an account on ACAD1 or ACAD2, and require one, please contact <yassine.souilmi@adelaide.edu.au> and <graham.gower@adelaide.edu.au>.
 
 Once you have an account, you can logon with [[SSH]].
