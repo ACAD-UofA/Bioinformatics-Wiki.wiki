@@ -1,4 +1,4 @@
-In order to provide users with access to a range of software, the ACAD servers provide a number of software _modules_ via [[lmod|http://lmod.readthedocs.io/en/latest/]]. Typically, the user will need to load a module or modules prior to running an analyses. Please read the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]] for the complete details on how the module system works. Below is a basic introduction, including a more specific description on how modules are used on the ACAD servers.
+In order to provide users with access to a range of software, the ACAD servers provide a number of software _modules_ via [[lmod|http://lmod.readthedocs.io/en/latest/]]. Typically, the user will need to load a module or modules prior to running an analysis. Please read the [[lmod documentation|http://lmod.readthedocs.io/en/latest/]] for the complete details on how the module system works. Below is a basic introduction, including a more specific description on how modules are used on the ACAD servers.
 
 
 # Quick start
@@ -340,7 +340,7 @@ There are many ways to install Python packages, including native package manager
 $ <b>module load Python-packages</b>
 $ <b>echo $PYTHONUSERBASE</b>
 /data/acad/apps/software/Python-packages/Python-2.7.13-foss-2016b
-$ <b>pip install --user foo</b>pybedtools
+$ <b>pip install --user foo</b>
 </pre>
 
 This will only work for packages distributed via pypi (and can thus be installed with pip). If instead the package provides instructions of the form (1) download, or `git clone`, (2) `python setup.py install`, then the package will need to be installed from the source distribution. E.g. for the comb-p python package:
