@@ -15,8 +15,7 @@ so a Mac Terminal can be used for practice.
 Here is an [[Introduction to Linux|http://www.tldp.org/LDP/intro-linux/html/]], covering most of the basics of using a Linux system.
 Beyond the `Absolute basics` (2.2), the most useful sections are about
 `Files` (3), `Processes` (4), and `I/O redirection` (5). Further to this,
-you will want to learn about [[Editing Files]]. Chapter 6 gives information on using
-`vi', an editor that comes with every Unix system. Parts of the
+you will want to learn about [[Editing Files]]. Chapter 6 gives information on using `vi`, an editor that comes with every Unix system. Parts of the
 `Networking` section (10) may also be useful.
 
 You may also find the [[Unix philosophy|http://www.faqs.org/docs/artu/ch01s06.html]] to be of interest.
