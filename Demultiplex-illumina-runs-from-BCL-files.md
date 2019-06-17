@@ -89,7 +89,8 @@ And then run Adapter removal as follows:
 
 ## 4. QC and filtering
 To QC the data, and filter low quality sequences, adaptor/barcodes residues, we use fastp to do that as well as collapsed overlapping reads:
-	fastp --verbose \
+	```
+fastp --verbose \
 	 --merge --overlap_len_require 10 \
 	 --detect_adapter_for_pe  \
 	 --trim_poly_x \
@@ -108,3 +109,4 @@ To QC the data, and filter low quality sequences, adaptor/barcodes residues, we 
 	 --in1 ${s}.pair1.fastq.gz \
 	 --in2 ${s}.pair2.fastq.gz
 	done
+```
