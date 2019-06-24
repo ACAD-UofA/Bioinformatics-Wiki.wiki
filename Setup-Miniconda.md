@@ -13,7 +13,7 @@ bash Miniconda3-latest-Linux-x86_64.sh
 ```
 4. Follow the installation prompt, but: 
 * when asked about the installation destination, specify your fast directory on Phoenix (`/fast/users/a######/.miniconda3`), and your localscratch folder on ACAD hosts (`/localscratch/mydirectory/.miniconda3`).
-* answer "no" to the question `Do you wish the installer to initialize Miniconda3
+* answer `no` (default) to the question `Do you wish the installer to initialize Miniconda3
 by running conda init?`
 5. Add bioconda channel:
 ```bash
