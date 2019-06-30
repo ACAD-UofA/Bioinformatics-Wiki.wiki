@@ -61,12 +61,12 @@ The sample sheet contains information about the study, the index sequences. It s
 
 Additional information and options could be turned on/off as per: [illumina's sample sheet specs](https://www.illumina.com/content/dam/illumina-marketing/documents/products/technotes/sequencing-sheet-format-specifications-technical-note-970-2017-004.pdf).
 
-## 2. Run demultiplexing on each lane
+## 3. Run demultiplexing on each lane
 	mkdir -pv Demux_laneX # create a folder where the demultiplexed files will be written
 	
 	bcl2fastq -R ./laneX --sample-sheet=SampleSheet.csv --ignore-missing-positions --ignore-missing-controls --ignore-missing-filter --ignore-missing-bcls --output-dir=Demux_laneX/
 
-## 3. Demultiplex using the internal adaptors
+## 4. Demultiplex using the internal adaptors
 In this case you must create an adaptors file in a tab delimited format:
 	sample_1	ATGCGGA	TGAATCT
 	sample_2	ATGGATT	ATAGTGA
@@ -87,7 +87,7 @@ And then run Adapter removal as follows:
 	--demultiplex-only \
 	--gzip
 
-## 4. QC and filtering
+## 5. QC and filtering
 To QC the data, and filter low quality sequences, adaptor/barcodes residues, we use fastp to do that as well as collapsed overlapping reads:
 
 ```
