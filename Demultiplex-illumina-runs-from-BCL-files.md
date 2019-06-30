@@ -62,6 +62,10 @@ The sample sheet contains information about the study, the index sequences. It s
 Additional information and options could be turned on/off as per: [illumina's sample sheet specs](https://www.illumina.com/content/dam/illumina-marketing/documents/products/technotes/sequencing-sheet-format-specifications-technical-note-970-2017-004.pdf).
 
 ## 3. Run demultiplexing on each lane
+	module purge
+	module load bcl2fastq/2.19.1.403 #for acad1/acad2/acad3 machines
+	module load bcl2fastq2/2.19.1 #for phoenix
+
 	mkdir -pv Demux_laneX # create a folder where the demultiplexed files will be written
 	
 	bcl2fastq -R ./laneX --sample-sheet=SampleSheet.csv --ignore-missing-positions --ignore-missing-controls --ignore-missing-filter --ignore-missing-bcls --output-dir=Demux_laneX/
