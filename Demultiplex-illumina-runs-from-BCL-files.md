@@ -68,21 +68,17 @@ Additional information and options could be turned on/off as per: [illumina's sa
 
 ## 4. Demultiplex using the internal adaptors
 In this case you must create an adaptors file in a tab delimited format:
-`
+``
 sample_1	ATGCGGA	TGAATCT
 sample_2	ATGGATT	ATAGTGA
 sample_7	CAAAACT	TCGCTGC
-`
-And then run Adapter removal as follows for acad1/acad2/acad3 machines:
-`
+``
+And then run Adapter removal as follows:
+``
 module purge
-module load AdapterRemoval/2.2.1a-foss-2016b
-`
-Or for phoenix:
-`
-module purge
-module load AdapterRemoval/2.2.1-foss-2016b
-`
+module load AdapterRemoval/2.2.1a-foss-2016b #for acad1/acad2/acad3 machines
+module load AdapterRemoval/2.2.1-foss-2016b #for phoenix
+``
 
 	
 	AdapterRemoval \
