@@ -1,4 +1,4 @@
-# Demultiplex illumina runs from BCL files
+# Demultiplex illumina runs from BCL files based on adapter indexes
 ## 0. Loading BCL2FASTQ
 The package is already available as a module on Phoenix:
 
@@ -70,14 +70,14 @@ Additional information and options could be turned on/off as per: [illumina's sa
 	
 	bcl2fastq -R ./laneX --sample-sheet=SampleSheet.csv --ignore-missing-positions --ignore-missing-controls --ignore-missing-filter --ignore-missing-bcls --output-dir=Demux_laneX/
 
-## 4. Demultiplex using the internal adaptors
+## 4. Demultiplex using the internal barcodes
 In this case you must create an adaptors file in a tab delimited format:
 ```
 sample_1	ATGCGGA	TGAATCT
 sample_2	ATGGATT	ATAGTGA
 sample_7	CAAAACT	TCGCTGC
 ```
-And then run Adapter removal as follows:
+And then run AdapterRemoval v2.2 as follows:
 ```
 module purge
 module load AdapterRemoval/2.2.1a-foss-2016b #for acad1/acad2/acad3 machines
@@ -87,12 +87,13 @@ module load AdapterRemoval/2.2.1-foss-2016b #for phoenix
 	
 	AdapterRemoval \
 	--barcode-list ../barcodes1_HABtrial_allexcept_com.txt \
-	--adapter1	CAAGCAGAAGACGGCATACGAGATNNNNNNNGTGACTGGAGTTCAGACGTGT \
-	--adapter2	ACACGTCTGAACTCCAGTCACCTCGATGATCTCGTATGCCGTCTTCTGCTTG \
+	--adapter1 AGATCGGAAGAGCACACGTCTGAACTCCAGTCACNNNNNNATCTCGTATGCCGTCTTCTGCTTG \
+	--adapter2 AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCGTATCATT \
 	--file1 ../SedimentPool1_R1.fastq.gz \
 	--file2 ../SedimentPool1_R2.fastq.gz \
 	--basename "HABTrial_demux_2" \
-	--barcode-mm 1 \
+	--barcode-mm-r1 1 \
+	--barcode-mm-r2 1 \
 	--threads 20 \
 	--demultiplex-only \
 	--gzip
