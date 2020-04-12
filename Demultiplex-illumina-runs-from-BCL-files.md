@@ -111,14 +111,13 @@ fastp --verbose \
 	 --correction \
 	 --overrepresentation_analysis \
 	 --cut_front --cut_front_mean_quality 20 --cut_tail --cut_tail_mean_quality 20 \
-	 --json ${s}_fastp.json \
-	 --html ${s}_fastp.html \
-	 --report_title ${s}  \
+	 --json file_fastp.json \
+	 --html file_fastp.html \
+	 --report_title file  \
 	 --thread 8 \
-	 --merged_out ${s}_fastp_collapsed_filtered.fq.gz \
-	 --out1 ${s}_fastp_filtered_pair1.fq.gz \
-	 --out2 ${s}_fastp_filtered_pair2.fq.gz \
-	 --in1 ${s}.pair1.fastq.gz \
-	 --in2 ${s}.pair2.fastq.gz
-	done
+	 --merged_out file_fastp_collapsed_filtered.fq.gz \
+	 --out1 file_fastp_filtered_pair1.fq.gz \
+	 --out2 file_fastp_filtered_pair2.fq.gz \
+	 --in1 file.pair1.fastq.gz \
+	 --in2 file.pair2.fastq.gz
 ```
