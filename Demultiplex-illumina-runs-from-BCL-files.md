@@ -99,7 +99,7 @@ module load AdapterRemoval/2.2.1-foss-2016b #for phoenix
 	--gzip
 
 ## 5. QC and filtering
-To QC the data, and filter low quality sequences, adaptor/barcodes residues, we use fastp to do that as well as collapsed overlapping reads:
+We use fastp to merge (a.k.a collapse) overlapping paired reads, QC the data, and filter low quality sequences and residual adaptor/barcode sequences:
 
 ```
 fastp --verbose \
