@@ -63,24 +63,24 @@ Additional information and options could be turned on/off as per: [illumina's sa
 
 ## 3. Run demultiplexing on each lane
 	module purge
-	module load bcl2fastq/2.19.1.403 #for acad1/acad2/acad3 machines
+	module load bcl2fastq/2.19.1.403 #for acad2/acad3 machines
 	module load bcl2fastq2/2.19.1 #for phoenix
 
 	mkdir -pv Demux_laneX # create a folder where the demultiplexed files will be written
 	
 	bcl2fastq -R ./laneX --sample-sheet=SampleSheet.csv --ignore-missing-positions --ignore-missing-controls --ignore-missing-filter --ignore-missing-bcls --output-dir=Demux_laneX/
 
-## 4. Demultiplex using the internal barcodes
-In this case you must create an adaptors file in a tab delimited format:
+## 4. OPTIONAL: Demultiplex using the internal barcodes
+In this case you must create a file in a tab delimited format with the reverse complement sequence of the barcodes:
 ```
 sample_1	ATGCGGA	TGAATCT
 sample_2	ATGGATT	ATAGTGA
 sample_7	CAAAACT	TCGCTGC
 ```
-And then run AdapterRemoval v2.2 as follows:
+And then run AdapterRemoval as follows:
 ```
 module purge
-module load AdapterRemoval/2.2.1a-foss-2016b #for acad1/acad2/acad3 machines
+module load AdapterRemoval/2.3.1-foss-2016b #for acad2/acad3 machines
 module load AdapterRemoval/2.2.1-foss-2016b #for phoenix
 ```
 
