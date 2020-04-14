@@ -71,7 +71,7 @@ Additional information and options could be turned on/off as per: [illumina's sa
 	bcl2fastq -R ./laneX --sample-sheet=SampleSheet.csv --ignore-missing-positions --ignore-missing-controls --ignore-missing-filter --ignore-missing-bcls --output-dir=Demux_laneX/
 
 ## 4. OPTIONAL: Demultiplex using the internal barcodes
-In this case you must create a file in a tab delimited format with the reverse complement sequence of the barcodes:
+In this case you must create a file in a tab delimited format with the name of the sample, the reverse complement sequence of the P7 (right) barcode, the reverse complement sequence of the P5 (left) barcode:
 ```
 sample_1	ATGCGGA	TGAATCT
 sample_2	ATGGATT	ATAGTGA
