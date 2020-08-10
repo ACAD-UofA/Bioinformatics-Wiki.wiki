@@ -1,5 +1,5 @@
 # Install Miniconda and Bioconda
-These are the steps to follow if you’d like to install Miniconda and bioconda on Phoenix or one of ACAD’s hosts. Miniconda is a Python-based package manager, and bioconda is a channel that contains hundreds of bioinformatics packages. This gives you access to many packages that are unavailable on Phoenix/ACAD1 & 2, as well as up-to-date versions.
+These are the steps to follow if you’d like to install Miniconda and bioconda on Phoenix or one of ACAD’s hosts. Miniconda is a Python-based package manager, and bioconda is a channel that contains hundreds of bioinformatics packages. This gives you access to many packages that are unavailable on Phoenix/ACAD2 & 3, as well as up-to-date versions.
 
 To setup follow these steps:
 1. Log into Phoenix or one of ACAD’s hosts and cd to your working directory (`/fast/users/$USER` on Phoenix, `/hpcfs/users/$USER` on HPC1 your localscratch folder on ACAD hosts)
