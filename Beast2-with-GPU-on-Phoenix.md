@@ -1,6 +1,6 @@
 It is now possible to use GPU resources on Phoenix to run Beast2 analyses. Using GPU is usually 3-4x faster than CPU.
 
-`
+```
 #!/bin/bash
 
 #SBATCH -p batch
@@ -26,4 +26,4 @@ beast -beagle_GPU $XML
 
 #Restart analysis with -resume if analysis hits timewall
 #beast -resume -beagle_GPU $XML
-`
+```
